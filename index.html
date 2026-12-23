@@ -1,0 +1,3716 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Superheroes">
+<meta name="theme-color" content="#100e0c">
+<meta name="description" content="Chronological animated superhero watch checklist, 1980–2026, with season-by-season Seen checkboxes and US streaming info.">
+<title>Animated Superheroes · 1980–2026 Watch Checklist</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100e0c'/%3E%3Cpath d='M32 6 54 14v16c0 14-9.4 23.6-22 28C19.4 53.6 10 44 10 30V14z' fill='%23e4b15a'/%3E%3Cpath d='M21 32l8 8 15-17' fill='none' stroke='%232a1c0a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100e0c'/%3E%3Cpath d='M32 6 54 14v16c0 14-9.4 23.6-22 28C19.4 53.6 10 44 10 30V14z' fill='%23e4b15a'/%3E%3Cpath d='M21 32l8 8 15-17' fill='none' stroke='%232a1c0a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#100e0c; --elev:#1a1714; --elev2:#26211c; --text:#f6f1e8; --muted:#b3a89a;
+  --gold:#e4b15a; --gold-ink:#2a1c0a; --line:#f4e8d21f; --line2:#f4e8d233;
+  --good:#8dcea8; --good-bg:#8dcea81f; --info:#8eb6e0; --info-bg:#8eb6e01f;
+  --amber:#e8b46a; --amber-bg:#e8b46a1f; --gray:#a9a196; --gray-bg:#a9a1961c;
+  --danger:#e08a7c; --shadow:0 10px 30px #00000059;
+  --display:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#f3ecdf; --elev:#fffaf3; --elev2:#efe4d2; --text:#241910; --muted:#6f6256;
+  --gold:#9a6416; --gold-ink:#fff8ec; --line:#3020101f; --line2:#30201033;
+  --good:#1d7a45; --good-bg:#1d7a451a; --info:#215c93; --info-bg:#215c931a;
+  --amber:#8a5a10; --amber-bg:#b8791a1f; --gray:#6b6259; --gray-bg:#6b62591a;
+  --danger:#9d3b32; --shadow:0 10px 30px #462a0c14;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.4}
+body{overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+
+/* Header */
+header.top{background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+.titlerow{display:flex;align-items:center;gap:10px}
+.logo{flex:0 0 auto;width:40px;height:40px}
+h1{font-family:var(--display);font-weight:600;font-size:24px;margin:0;letter-spacing:.2px;line-height:1.1}
+.sub{color:var(--gold);font-size:13px;margin-top:2px;letter-spacing:.4px}
+.themebtn{margin-left:auto;min-height:44px;min-width:76px;padding:0 14px;border-radius:22px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.progress{margin-top:10px}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.prow b{color:var(--gold);font-variant-numeric:tabular-nums}
+.prow .muted{color:var(--muted);font-size:13px}
+.bar{height:8px;border-radius:4px;background:var(--elev2);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c8923f,var(--gold));border-radius:4px;transition:width .25s ease}
+
+/* Sticky controls */
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0 8px}
+.tabs{display:flex;gap:6px}
+.tab{flex:1 1 0;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--elev);color:var(--muted);font-weight:600;font-size:15px;padding:0 6px;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.searchrow{position:relative;margin-top:8px}
+.searchrow input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--elev);padding:0 50px 0 40px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.searchrow input:focus{border-color:var(--gold)}
+.searchrow input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.searchrow .mag{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.clearbtn{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:24px;line-height:1;border-radius:22px;display:none;align-items:center;justify-content:center}
+.clearbtn.show{display:flex}
+.filters{margin-top:6px}
+.frow{display:flex;flex-wrap:wrap;gap:6px;padding:3px 0}
+.frow::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line2);background:var(--elev);color:var(--text);font-size:14px;font-weight:500;white-space:nowrap}
+.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:var(--elev2);box-shadow:inset 0 0 0 1px var(--gold)}
+.flabel{flex:0 0 auto;align-self:center;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px;padding-right:2px}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+select.chip.active{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.toolrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.results{color:var(--muted);font-size:13px}
+.linkbtn{min-height:44px;border:0;background:transparent;color:var(--gold);font-size:14px;font-weight:600;padding:0 8px}
+
+/* List */
+main{padding:6px 0 20px}
+.decade{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 2px 8px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.decade h2{font-family:var(--display);font-weight:600;font-size:22px;margin:0;color:var(--gold)}
+.decade .dc{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.card{display:flex;gap:4px;background:var(--elev);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:6px 12px 10px 2px;transition:opacity .15s ease}
+.card.complete{background:linear-gradient(0deg,var(--good-bg),var(--good-bg)),var(--elev)}
+.card.complete .title{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line2)}
+.card.partial{border-color:var(--gold)}
+.check{flex:0 0 48px;width:48px;min-height:48px;align-self:flex-start;border:0;background:transparent;padding:0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px}
+.box{width:28px;height:28px;border-radius:8px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;background:transparent;transition:background .15s}
+.check[aria-checked="true"] .box{background:var(--good);border-color:var(--good)}
+.check[aria-checked="mixed"] .box{background:var(--gold);border-color:var(--gold)}
+.box svg{width:18px;height:18px;display:none}
+.check[aria-checked="true"] .box svg.tick{display:block;stroke:var(--bg)}
+html[data-theme="light"] .check[aria-checked="true"] .box svg.tick{stroke:#fff}
+.check[aria-checked="mixed"] .box svg.dash{display:block;stroke:var(--gold-ink)}
+.body{flex:1 1 auto;min-width:0;padding-top:8px}
+.headline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.title{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.year{color:var(--gold);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.badge.uni{color:var(--text)}
+.a-sub{color:var(--good);background:var(--good-bg);border-color:transparent}
+.a-free{color:var(--info);background:var(--info-bg);border-color:transparent}
+.a-rent{color:var(--amber);background:var(--amber-bg);border-color:transparent}
+.a-phys,.a-unv{color:var(--gray);background:var(--gray-bg);border-color:transparent}
+.badge.prog{color:var(--gold);border-color:var(--gold)}
+.badge.done{color:var(--good);border-color:transparent;background:var(--good-bg)}
+.where{margin-top:7px;font-size:14.5px;overflow-wrap:anywhere}
+.where b{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.4px;margin-right:4px}
+.note{margin-top:5px;color:var(--muted);font-size:13px;font-style:italic;overflow-wrap:anywhere}
+.seasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.spill{min-height:44px;min-width:62px;padding:0 10px;border-radius:12px;border:1px solid var(--line2);background:var(--elev2);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:15px}
+.spill .sb{width:18px;height:18px;border-radius:5px;border:2px solid var(--gold);display:inline-flex;align-items:center;justify-content:center}
+.spill .sb svg{width:12px;height:12px;display:none;stroke:var(--bg)}
+html[data-theme="light"] .spill .sb svg{stroke:#fff}
+.spill[aria-checked="true"]{border-color:var(--good);color:var(--good)}
+.spill[aria-checked="true"] .sb{background:var(--good);border-color:var(--good)}
+.spill[aria-checked="true"] .sb svg{display:block}
+.upcard{background:var(--elev);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:12px 14px}
+.upcard .window{color:var(--gold);font-weight:600;font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:18px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
+footer p{margin:0 0 8px}
+.backup{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:600;font-size:14px}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
+.toast{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:60;background:var(--elev2);color:var(--text);border:1px solid var(--gold);border-radius:12px;padding:8px 10px 8px 12px;display:none;align-items:center;gap:8px;box-shadow:var(--shadow);font-size:14px;max-width:calc(100vw - 16px)}
+.toast.show{display:flex}
+.toast button{min-height:36px;border:0;background:var(--gold);color:var(--gold-ink);border-radius:9px;padding:0 12px;font-weight:700}
+dialog{border:1px solid var(--line2);border-radius:16px;background:var(--elev);color:var(--text);padding:20px;max-width:340px;width:calc(100vw - 40px);box-shadow:var(--shadow)}
+dialog::backdrop{background:#00000099}
+dialog h3{font-family:var(--display);margin:0 0 8px;font-size:20px}
+dialog p{margin:0 0 16px;color:var(--muted)}
+.dlgbtns{display:flex;gap:8px;justify-content:flex-end}
+.dlgbtns button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;border:1px solid var(--line2);background:var(--elev2)}
+.dlgbtns .danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="titlerow">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 54 14v16c0 14-9.4 23.6-22 28C19.4 53.6 10 44 10 30V14z" fill="var(--gold)"/><path d="M21 32l8 8 15-17" fill="none" stroke="var(--gold-ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h1>Animated Superheroes</h1>
+        <div class="sub">1980–2026 Watch Checklist</div>
+      </div>
+      <button class="themebtn" id="themeBtn" type="button" aria-label="Switch theme">Light</button>
+    </div>
+    <div class="progress">
+      <div class="prow"><span><b id="titlesDone">0</b> / <span id="titlesTotal">230</span> titles complete</span><span class="muted"><b id="unitsDone">0</b> / <span id="unitsTotal">0</span> watched</span></div>
+      <div class="bar" role="progressbar" id="bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="main" aria-selected="true" type="button">1980–2026</button>
+      <button class="tab" role="tab" data-tab="anime" aria-selected="false" type="button">Anime</button>
+      <button class="tab" role="tab" data-tab="upcoming" aria-selected="false" type="button">Coming Later</button>
+    </div>
+    <div class="searchrow" id="searchRow">
+      <svg class="mag" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search title, year, platform, notes…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search">
+      <button class="clearbtn" id="clearSearch" type="button" aria-label="Clear search">×</button>
+    </div>
+    <div class="filters" id="filters">
+      <div class="frow" id="statusRow" role="group" aria-label="Status"></div>
+      <div class="frow" id="decadeRow" role="group" aria-label="Decade"></div>
+      <div class="frow">
+        <select class="chip" id="accessSel" aria-label="Access"></select>
+        <select class="chip" id="uniSel" aria-label="Universe"></select>
+        <select class="chip" id="typeSel" aria-label="Type"></select>
+      </div>
+    </div>
+    <div class="toolrow">
+      <span class="results" id="results"></span>
+      <button class="linkbtn" id="resetFilters" type="button">Reset filters</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="list" aria-live="polite"></main>
+
+<footer>
+  <div class="wrap">
+    <p id="footNote"></p>
+    <p id="brandNote"></p>
+    <p>Seen checkmarks and seasons are saved on this device in this browser. Use Export to back them up.</p>
+    <div class="backup">
+      <button class="btn" id="exportBtn" type="button">Export Seen (JSON)</button>
+      <button class="btn" id="importBtn" type="button">Import Seen (JSON)</button>
+      <button class="btn danger" id="clearBtn" type="button">Clear All Seen</button>
+      <input type="file" id="importFile" accept="application/json,.json" class="sr" tabindex="-1">
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" type="button">Undo</button></div>
+
+<dialog id="confirmDlg">
+  <h3>Clear all seen?</h3>
+  <p>This unchecks every title and season you've marked. You can undo right after, or restore from an export.</p>
+  <div class="dlgbtns"><button type="button" id="dlgCancel">Cancel</button><button type="button" class="danger" id="dlgOk">Clear All</button></div>
+</dialog>
+
+<script id="data" type="application/json">{
+  "checkedDate": "2026-12-23",
+  "streamingBrandNote": "Max officially reverted to the HBO Max brand name in the US on July 9, 2025, so HBO Max is the current US name as of Dec 23, 2026. Skydance completed its acquisition of Warner Bros. Discovery in Oct 2026 and plans to bundle/unify HBO Max and Paramount+ starting in 2027, though they remain separate services right now.",
+  "main": [
+    {
+      "id": "s001",
+      "decade": "1980s",
+      "year": "1980–1982",
+      "sortYear": 1980,
+      "title": "SuperFriends",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Buy on Apple TV, Prime Video",
+      "access": "Rent/Buy",
+      "notes": "New 7-minute shorts aired with reruns; JustWatch lists Super Friends for digital purchase & Blu-ray.",
+      "seasons": 2,
+      "seasonNote": "The 1980 Super Friends run had three seasons; its 1983 third season (the \"lost episodes\") is listed separately below."
+    },
+    {
+      "id": "s002",
+      "decade": "1980s",
+      "year": "1981",
+      "sortYear": 1981,
+      "title": "The Kid Super Power Hour with Shazam!",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Verify on JustWatch (no US streaming offer found)",
+      "access": "Unverified",
+      "notes": "Filmation/DC Saturday morning series; check physical media.",
+      "seasons": 1
+    },
+    {
+      "id": "s003",
+      "decade": "1980s",
+      "year": "1981–1982",
+      "sortYear": 1981,
+      "title": "Spider-Man",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "1981 solo syndicated series.",
+      "seasons": 1
+    },
+    {
+      "id": "s004",
+      "decade": "1980s",
+      "year": "1981–1983",
+      "sortYear": 1981,
+      "title": "Spider-Man and His Amazing Friends",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Apple TV, Prime Video, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Classic Marvel Productions team-up with Iceman & Firestar.",
+      "seasons": 3
+    },
+    {
+      "id": "s005",
+      "decade": "1980s",
+      "year": "1982–1983",
+      "sortYear": 1982,
+      "title": "The Incredible Hulk",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Buy on Prime Video, Apple TV",
+      "access": "Rent/Buy",
+      "notes": "1982 NBC animated series.",
+      "seasons": 1
+    },
+    {
+      "id": "s006",
+      "decade": "1980s",
+      "year": "1983",
+      "sortYear": 1983,
+      "title": "Super Friends \"lost episodes\"",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Verify on JustWatch (check Super Friends digital/DVD sets)",
+      "access": "Unverified",
+      "notes": "Aired in Australia first, US in 1995; not listed separately on JustWatch US.",
+      "seasons": 1,
+      "seasonNote": "Season 3 (1983) of the 1980 Super Friends run."
+    },
+    {
+      "id": "s007",
+      "decade": "1980s",
+      "year": "1984",
+      "sortYear": 1984,
+      "title": "Super Friends: The Legendary Super Powers Show",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Verify on JustWatch (check Super Friends digital/DVD sets)",
+      "access": "Unverified",
+      "notes": "Not listed separately on JustWatch US.",
+      "seasons": 1
+    },
+    {
+      "id": "s008",
+      "decade": "1980s",
+      "year": "1985",
+      "sortYear": 1985,
+      "title": "The Super Powers Team: Galactic Guardians",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Verify on JustWatch (check Super Friends digital/DVD sets)",
+      "access": "Unverified",
+      "notes": "Not listed separately on JustWatch US.",
+      "seasons": 1
+    },
+    {
+      "id": "s009",
+      "decade": "1980s",
+      "year": "1986",
+      "sortYear": 1986,
+      "title": "Defenders of the Earth",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Prime Video; Free w/ Ads on Tubi, Plex, Prime Video Free w/ Ads",
+      "access": "Subscription",
+      "notes": "Flash Gordon, The Phantom, Mandrake.",
+      "seasons": 1
+    },
+    {
+      "id": "s010",
+      "decade": "1980s",
+      "year": "1987–1996",
+      "sortYear": 1987,
+      "title": "Teenage Mutant Ninja Turtles",
+      "type": "TV",
+      "universe": "TMNT",
+      "whereToWatch": "Paramount+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Classic 1987 series.",
+      "seasons": 10
+    },
+    {
+      "id": "s011",
+      "decade": "1980s",
+      "year": "1988",
+      "sortYear": 1988,
+      "title": "Superman",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Buy on Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Ruby-Spears series.",
+      "seasons": 1
+    },
+    {
+      "id": "s012",
+      "decade": "1980s",
+      "year": "1989",
+      "sortYear": 1989,
+      "title": "X-Men: Pryde of the X-Men",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "TV pilot; JustWatch confirms no US streaming offer.",
+      "seasons": 1,
+      "seasonNote": "Unsold TV pilot."
+    },
+    {
+      "id": "s013",
+      "decade": "1990s",
+      "year": "1990–1991",
+      "sortYear": 1990,
+      "title": "Swamp Thing",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Verify on JustWatch (animated 5-episode series not confirmed)",
+      "access": "Unverified",
+      "notes": "1990 animated series (do not confuse with the 1990 live-action series on Tubi/Screambox).",
+      "seasons": 1,
+      "seasonNote": "Five-episode animated series."
+    },
+    {
+      "id": "s014",
+      "decade": "1990s",
+      "year": "1990–1996",
+      "sortYear": 1990,
+      "title": "Captain Planet and the Planeteers",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Buy on Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Original eco-superhero series.",
+      "seasons": 6
+    },
+    {
+      "id": "s015",
+      "decade": "1990s",
+      "year": "1991–1992",
+      "sortYear": 1991,
+      "title": "Darkwing Duck",
+      "type": "TV",
+      "universe": "Disney / Pixar",
+      "whereToWatch": "Disney+; Buy on Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Superhero comedy.",
+      "seasons": 3,
+      "seasonNote": "Counted as three seasons (syndicated Season 1 plus two ABC Saturday-morning seasons); some episode lists group the ABC episodes differently."
+    },
+    {
+      "id": "s016",
+      "decade": "1990s",
+      "year": "1992–1995",
+      "sortYear": 1992,
+      "title": "Batman: The Animated Series",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Prime Video, HBO Max; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Kickoff of the DCAU; Prime Video carries all 4 seasons (incl. New Batman Adventures).",
+      "seasons": 2,
+      "seasonNote": "Wikipedia lists two seasons (65 + 20 episodes). The New Batman Adventures is listed separately below; some releases package it as Season 4 of Batman: TAS."
+    },
+    {
+      "id": "s017",
+      "decade": "1990s",
+      "year": "1992–1997",
+      "sortYear": 1992,
+      "title": "X-Men: The Animated Series",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Classic Fox Kids series; continued by X-Men '97.",
+      "seasons": 5
+    },
+    {
+      "id": "s018",
+      "decade": "1990s",
+      "year": "1993",
+      "sortYear": 1993,
+      "title": "Batman: Mask of the Phantasm",
+      "type": "Movie",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Theatrical DCAU feature.",
+      "seasons": null
+    },
+    {
+      "id": "s019",
+      "decade": "1990s",
+      "year": "1994–1995",
+      "sortYear": 1994,
+      "title": "Wild C.A.T.s",
+      "type": "TV",
+      "universe": "Image / WildStorm",
+      "whereToWatch": "Free w/ Ads on Tubi; also AmebaTV / Kartoon Channel",
+      "access": "Free w/ Ads",
+      "notes": "WildStorm animated series.",
+      "seasons": 1
+    },
+    {
+      "id": "s020",
+      "decade": "1990s",
+      "year": "1994–1996",
+      "sortYear": 1994,
+      "title": "The Tick",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "Superhero comedy; JustWatch confirms not streaming in US.",
+      "seasons": 3
+    },
+    {
+      "id": "s021",
+      "decade": "1990s",
+      "year": "1994–1996",
+      "sortYear": 1994,
+      "title": "Iron Man",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "The Marvel Action Hour.",
+      "seasons": 2
+    },
+    {
+      "id": "s022",
+      "decade": "1990s",
+      "year": "1994–1996",
+      "sortYear": 1994,
+      "title": "Fantastic Four",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV",
+      "access": "Subscription",
+      "notes": "The Marvel Action Hour.",
+      "seasons": 2
+    },
+    {
+      "id": "s023",
+      "decade": "1990s",
+      "year": "1994–1996",
+      "sortYear": 1994,
+      "title": "Gargoyles",
+      "type": "TV",
+      "universe": "Disney / Pixar",
+      "whereToWatch": "Disney+; Buy on Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Borderline dark fantasy.",
+      "seasons": 3,
+      "seasonNote": "Season 3 is The Goliath Chronicles."
+    },
+    {
+      "id": "s024",
+      "decade": "1990s",
+      "year": "1994–1997",
+      "sortYear": 1994,
+      "title": "Street Sharks",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Free w/ Ads on Plex, Pluto TV, Prime Video Free w/ Ads",
+      "access": "Free w/ Ads",
+      "notes": "Borderline mutant action.",
+      "seasons": 3
+    },
+    {
+      "id": "s025",
+      "decade": "1990s",
+      "year": "1994–1998",
+      "sortYear": 1994,
+      "title": "Spider-Man: The Animated Series",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video",
+      "access": "Subscription",
+      "notes": "Classic 1994 Fox Kids series.",
+      "seasons": 5
+    },
+    {
+      "id": "s026",
+      "decade": "1990s",
+      "year": "1995",
+      "sortYear": 1995,
+      "title": "Ultraforce",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Prime Video; Free w/ Ads on Tubi, Plex, The Roku Channel",
+      "access": "Subscription",
+      "notes": "Malibu Comics.",
+      "seasons": 1
+    },
+    {
+      "id": "s027",
+      "decade": "1990s",
+      "year": "1995–1996",
+      "sortYear": 1995,
+      "title": "Earthworm Jim",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "Borderline game hero; unavailable to stream in US.",
+      "seasons": 2
+    },
+    {
+      "id": "s028",
+      "decade": "1990s",
+      "year": "1995–1997",
+      "sortYear": 1995,
+      "title": "Freakazoid!",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Free w/ Ads on Tubi; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Superhero comedy.",
+      "seasons": 2
+    },
+    {
+      "id": "s029",
+      "decade": "1990s",
+      "year": "1995–1997",
+      "sortYear": 1995,
+      "title": "The Mask: Animated Series",
+      "type": "TV",
+      "universe": "Dark Horse",
+      "whereToWatch": "Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Dark Horse Comics adaptation.",
+      "seasons": 3
+    },
+    {
+      "id": "s030",
+      "decade": "1990s",
+      "year": "1996–1997",
+      "sortYear": 1996,
+      "title": "The Incredible Hulk",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Apple TV",
+      "access": "Subscription",
+      "notes": "1996 UPN animated series.",
+      "seasons": 2
+    },
+    {
+      "id": "s031",
+      "decade": "1990s",
+      "year": "1996–2000",
+      "sortYear": 1996,
+      "title": "Superman: The Animated Series",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "DCAU.",
+      "seasons": 4,
+      "seasonNote": "Wikipedia lists four seasons; Season 4 is 3 episodes."
+    },
+    {
+      "id": "s032",
+      "decade": "1990s",
+      "year": "1997–1999",
+      "sortYear": 1997,
+      "title": "Todd McFarlane's Spawn",
+      "type": "TV",
+      "universe": "Image / WildStorm",
+      "whereToWatch": "HBO Max; Buy on digital",
+      "access": "Subscription",
+      "notes": "HBO/Image adult animated series.",
+      "seasons": 3
+    },
+    {
+      "id": "s033",
+      "decade": "1990s",
+      "year": "1997–1999",
+      "sortYear": 1997,
+      "title": "The New Batman Adventures",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Not separately streaming (bundled under Batman: TAS on Prime Video)",
+      "access": "Physical/Unavailable",
+      "notes": "Standalone listing unavailable in US; episodes are often grouped as Season 4 of Batman: TAS.",
+      "seasons": 1,
+      "seasonNote": "Sometimes packaged as Season 4 of Batman: The Animated Series."
+    },
+    {
+      "id": "s034",
+      "decade": "1990s",
+      "year": "1998",
+      "sortYear": 1998,
+      "title": "Silver Surfer",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "1998 Fox Kids series.",
+      "seasons": 1
+    },
+    {
+      "id": "s035",
+      "decade": "1990s",
+      "year": "1998",
+      "sortYear": 1998,
+      "title": "Batman & Mr. Freeze: SubZero",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAU direct-to-video movie.",
+      "seasons": null
+    },
+    {
+      "id": "s036",
+      "decade": "1990s",
+      "year": "1998–2005",
+      "sortYear": 1998,
+      "title": "The Powerpuff Girls",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Free w/ Ads on Tubi (6 seasons); HBO Max Amazon Channel (1 season)",
+      "access": "Free w/ Ads",
+      "notes": "Original Cartoon Network series.",
+      "seasons": 6
+    },
+    {
+      "id": "s037",
+      "decade": "1990s",
+      "year": "1999–2000",
+      "sortYear": 1999,
+      "title": "The Avengers: United They Stand",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "1999 Fox Kids series.",
+      "seasons": 1
+    },
+    {
+      "id": "s038",
+      "decade": "1990s",
+      "year": "1999–2001",
+      "sortYear": 1999,
+      "title": "Batman Beyond",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "DCAU futuristic Batman series.",
+      "seasons": 3
+    },
+    {
+      "id": "s039",
+      "decade": "1990s",
+      "year": "1999–2001",
+      "sortYear": 1999,
+      "title": "Spider-Man Unlimited",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Apple TV",
+      "access": "Subscription",
+      "notes": "Counter-Earth Spider-Man series.",
+      "seasons": 1
+    },
+    {
+      "id": "s040",
+      "decade": "2000s",
+      "year": "2000",
+      "sortYear": 2000,
+      "title": "Gen¹³",
+      "type": "DTV",
+      "universe": "Image / WildStorm",
+      "whereToWatch": "Not released in US (physical import only)",
+      "access": "Physical/Unavailable",
+      "notes": "WildStorm; limited Europe/Australia video release, never released in the US.",
+      "seasons": null
+    },
+    {
+      "id": "s041",
+      "decade": "2000s",
+      "year": "2000",
+      "sortYear": 2000,
+      "title": "Batman Beyond: Return of the Joker",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAU feature.",
+      "seasons": null
+    },
+    {
+      "id": "s042",
+      "decade": "2000s",
+      "year": "2000–2003",
+      "sortYear": 2000,
+      "title": "X-Men: Evolution",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Kids' WB X-Men series.",
+      "seasons": 4
+    },
+    {
+      "id": "s043",
+      "decade": "2000s",
+      "year": "2000–2004",
+      "sortYear": 2000,
+      "title": "Static Shock",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on Philo; Buy on digital",
+      "access": "Free w/ Ads",
+      "notes": "DC/Milestone; part of the DCAU.",
+      "seasons": 4
+    },
+    {
+      "id": "s044",
+      "decade": "2000s",
+      "year": "2001–2002",
+      "sortYear": 2001,
+      "title": "The Zeta Project",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Verify on JustWatch (check digital/DVD)",
+      "access": "Unverified",
+      "notes": "Batman Beyond spinoff.",
+      "seasons": 2
+    },
+    {
+      "id": "s045",
+      "decade": "2000s",
+      "year": "2001–2004",
+      "sortYear": 2001,
+      "title": "Justice League",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Free w/ Ads on Tubi (Season 2); Buy on Prime Video, Apple TV",
+      "access": "Subscription",
+      "notes": "DCAU.",
+      "seasons": 2
+    },
+    {
+      "id": "s046",
+      "decade": "2000s",
+      "year": "2002",
+      "sortYear": 2002,
+      "title": "The Powerpuff Girls Movie",
+      "type": "Movie",
+      "universe": "Original / Other",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "JustWatch confirms not streaming in US.",
+      "seasons": null
+    },
+    {
+      "id": "s047",
+      "decade": "2000s",
+      "year": "2003",
+      "sortYear": 2003,
+      "title": "Spider-Man: The New Animated Series",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Marvel/MTV CGI series.",
+      "seasons": 1
+    },
+    {
+      "id": "s048",
+      "decade": "2000s",
+      "year": "2003",
+      "sortYear": 2003,
+      "title": "Batman: Mystery of the Batwoman",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAU movie.",
+      "seasons": null
+    },
+    {
+      "id": "s049",
+      "decade": "2000s",
+      "year": "2003–2006",
+      "sortYear": 2003,
+      "title": "Teen Titans",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Prime Video",
+      "access": "Subscription",
+      "notes": "Original 2003 Cartoon Network series.",
+      "seasons": 5
+    },
+    {
+      "id": "s050",
+      "decade": "2000s",
+      "year": "2003–2009",
+      "sortYear": 2003,
+      "title": "Teenage Mutant Ninja Turtles",
+      "type": "TV",
+      "universe": "TMNT",
+      "whereToWatch": "Paramount+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "2003 4Kids series.",
+      "seasons": 7
+    },
+    {
+      "id": "s051",
+      "decade": "2000s",
+      "year": "2004",
+      "sortYear": 2004,
+      "title": "The Incredibles",
+      "type": "Movie",
+      "universe": "Disney / Pixar",
+      "whereToWatch": "Disney+, fuboTV; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Pixar.",
+      "seasons": null
+    },
+    {
+      "id": "s052",
+      "decade": "2000s",
+      "year": "2004–2006",
+      "sortYear": 2004,
+      "title": "Justice League Unlimited",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Free w/ Ads on Tubi; Buy on Prime Video",
+      "access": "Subscription",
+      "notes": "DCAU.",
+      "seasons": 3
+    },
+    {
+      "id": "s053",
+      "decade": "2000s",
+      "year": "2004–2008",
+      "sortYear": 2004,
+      "title": "The Batman",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Free w/ Ads on Tubi; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "2004 Kids' WB series.",
+      "seasons": 5
+    },
+    {
+      "id": "s054",
+      "decade": "2000s",
+      "year": "2005",
+      "sortYear": 2005,
+      "title": "The Batman vs. Dracula",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Tie-in movie to The Batman (2004).",
+      "seasons": null
+    },
+    {
+      "id": "s055",
+      "decade": "2000s",
+      "year": "2005–2006",
+      "sortYear": 2005,
+      "title": "Krypto the Superdog",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Buy on Prime Video, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Cartoon Network series.",
+      "seasons": 2
+    },
+    {
+      "id": "s056",
+      "decade": "2000s",
+      "year": "2005–2008",
+      "sortYear": 2005,
+      "title": "Ben 10",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Free w/ Ads on Tubi; YouTube TV; Buy on Prime Video, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Original Cartoon Network series.",
+      "seasons": 4
+    },
+    {
+      "id": "s057",
+      "decade": "2000s",
+      "year": "2006",
+      "sortYear": 2006,
+      "title": "Ultimate Avengers",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US (DVD/Blu-ray)",
+      "access": "Physical/Unavailable",
+      "notes": "Lionsgate/Marvel Animated Features; unavailable to stream in US.",
+      "seasons": null
+    },
+    {
+      "id": "s058",
+      "decade": "2000s",
+      "year": "2006",
+      "sortYear": 2006,
+      "title": "Ultimate Avengers 2",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US (DVD/Blu-ray)",
+      "access": "Physical/Unavailable",
+      "notes": "Lionsgate/Marvel Animated Features; unavailable to stream in US.",
+      "seasons": null
+    },
+    {
+      "id": "s059",
+      "decade": "2000s",
+      "year": "2006",
+      "sortYear": 2006,
+      "title": "Superman: Brainiac Attacks",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Standalone DTV film.",
+      "seasons": null
+    },
+    {
+      "id": "s060",
+      "decade": "2000s",
+      "year": "2006",
+      "sortYear": 2006,
+      "title": "Teen Titans: Trouble in Tokyo",
+      "type": "Movie",
+      "universe": "DC",
+      "whereToWatch": "Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "TV movie finale to 2003 Teen Titans.",
+      "seasons": null
+    },
+    {
+      "id": "s061",
+      "decade": "2000s",
+      "year": "2006",
+      "sortYear": 2006,
+      "title": "Hellboy: Sword of Storms",
+      "type": "DTV",
+      "universe": "Dark Horse",
+      "whereToWatch": "Free w/ Ads on YouTube Free, Plex, Tubi; Starz Apple TV Channel",
+      "access": "Free w/ Ads",
+      "notes": "Hellboy Animated feature.",
+      "seasons": null
+    },
+    {
+      "id": "s062",
+      "decade": "2000s",
+      "year": "2006–2007",
+      "sortYear": 2006,
+      "title": "Fantastic Four: World's Greatest Heroes",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "2006 Cartoon Network series.",
+      "seasons": 1
+    },
+    {
+      "id": "s063",
+      "decade": "2000s",
+      "year": "2006–2008",
+      "sortYear": 2006,
+      "title": "Legion of Super Heroes",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Kids' WB animated series.",
+      "seasons": 2
+    },
+    {
+      "id": "s064",
+      "decade": "2000s",
+      "year": "2007",
+      "sortYear": 2007,
+      "title": "TMNT",
+      "type": "Movie",
+      "universe": "TMNT",
+      "whereToWatch": "Prime Video; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "2007 CGI theatrical feature.",
+      "seasons": null
+    },
+    {
+      "id": "s065",
+      "decade": "2000s",
+      "year": "2007",
+      "sortYear": 2007,
+      "title": "The Invincible Iron Man",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US (DVD/Blu-ray)",
+      "access": "Physical/Unavailable",
+      "notes": "Lionsgate/Marvel Animated Features; unavailable to stream in US.",
+      "seasons": null
+    },
+    {
+      "id": "s066",
+      "decade": "2000s",
+      "year": "2007",
+      "sortYear": 2007,
+      "title": "Doctor Strange: The Sorcerer Supreme",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US (DVD/Blu-ray)",
+      "access": "Physical/Unavailable",
+      "notes": "Lionsgate/Marvel Animated Features; unavailable to stream in US.",
+      "seasons": null
+    },
+    {
+      "id": "s067",
+      "decade": "2000s",
+      "year": "2007",
+      "sortYear": 2007,
+      "title": "Hellboy: Blood and Iron",
+      "type": "DTV",
+      "universe": "Dark Horse",
+      "whereToWatch": "Free w/ Ads on YouTube Free, Plex, Tubi; Starz Apple TV Channel",
+      "access": "Free w/ Ads",
+      "notes": "Hellboy Animated feature.",
+      "seasons": null
+    },
+    {
+      "id": "s068",
+      "decade": "2000s",
+      "year": "2007",
+      "sortYear": 2007,
+      "title": "Superman: Doomsday",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "First DC Universe Animated Original Movie.",
+      "seasons": null
+    },
+    {
+      "id": "s069",
+      "decade": "2000s",
+      "year": "2008",
+      "sortYear": 2008,
+      "title": "Next Avengers: Heroes of Tomorrow",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US (DVD/Blu-ray)",
+      "access": "Physical/Unavailable",
+      "notes": "Lionsgate/Marvel Animated Features; unavailable to stream in US.",
+      "seasons": null
+    },
+    {
+      "id": "s070",
+      "decade": "2000s",
+      "year": "2008",
+      "sortYear": 2008,
+      "title": "Justice League: The New Frontier",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Adaptation of Darwyn Cooke's comic.",
+      "seasons": null
+    },
+    {
+      "id": "s071",
+      "decade": "2000s",
+      "year": "2008",
+      "sortYear": 2008,
+      "title": "Batman: Gotham Knight",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Anime anthology film.",
+      "seasons": null
+    },
+    {
+      "id": "s072",
+      "decade": "2000s",
+      "year": "2008–2009",
+      "sortYear": 2008,
+      "title": "The Spectacular Spider-Man",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Sony/Marvel fan-favorite series.",
+      "seasons": 2
+    },
+    {
+      "id": "s073",
+      "decade": "2000s",
+      "year": "2008–2010",
+      "sortYear": 2008,
+      "title": "Ben 10: Alien Force",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "YouTube TV; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Sequel to original Ben 10.",
+      "seasons": 3
+    },
+    {
+      "id": "s074",
+      "decade": "2000s",
+      "year": "2008–2011",
+      "sortYear": 2008,
+      "title": "Batman: The Brave and the Bold",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Silver Age-inspired team-up series.",
+      "seasons": 3
+    },
+    {
+      "id": "s075",
+      "decade": "2000s",
+      "year": "2009",
+      "sortYear": 2009,
+      "title": "Hulk Vs",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US (DVD/Blu-ray)",
+      "access": "Physical/Unavailable",
+      "notes": "Lionsgate/Marvel double feature (Hulk vs. Wolverine / Thor); unavailable to stream.",
+      "seasons": null
+    },
+    {
+      "id": "s076",
+      "decade": "2000s",
+      "year": "2009",
+      "sortYear": 2009,
+      "title": "Wonder Woman",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "2009 animated origin film.",
+      "seasons": null
+    },
+    {
+      "id": "s077",
+      "decade": "2000s",
+      "year": "2009",
+      "sortYear": 2009,
+      "title": "Green Lantern: First Flight",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max, Cinemax; Rent/Buy on digital",
+      "access": "Subscription",
+      "notes": "Hal Jordan origin film.",
+      "seasons": null
+    },
+    {
+      "id": "s078",
+      "decade": "2000s",
+      "year": "2009",
+      "sortYear": 2009,
+      "title": "Superman/Batman: Public Enemies",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Adaptation of Jeph Loeb's arc.",
+      "seasons": null
+    },
+    {
+      "id": "s079",
+      "decade": "2000s",
+      "year": "2009",
+      "sortYear": 2009,
+      "title": "Wolverine and the X-Men",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Nicktoons series.",
+      "seasons": 1
+    },
+    {
+      "id": "s080",
+      "decade": "2000s",
+      "year": "2009",
+      "sortYear": 2009,
+      "title": "Turtles Forever",
+      "type": "Movie",
+      "universe": "TMNT",
+      "whereToWatch": "Verify on JustWatch (check DVD / Paramount+)",
+      "access": "Unverified",
+      "notes": "TV movie crossover between 1987 and 2003 TMNT.",
+      "seasons": null
+    },
+    {
+      "id": "s081",
+      "decade": "2000s",
+      "year": "2009–2011",
+      "sortYear": 2009,
+      "title": "The Super Hero Squad Show",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Comedy action series.",
+      "seasons": 2
+    },
+    {
+      "id": "s082",
+      "decade": "2000s",
+      "year": "2009–2012",
+      "sortYear": 2009,
+      "title": "Iron Man: Armored Adventures",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "CGI teenage Tony Stark series.",
+      "seasons": 2
+    },
+    {
+      "id": "s083",
+      "decade": "2010s",
+      "year": "2010",
+      "sortYear": 2010,
+      "title": "Planet Hulk",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US (DVD/Blu-ray)",
+      "access": "Physical/Unavailable",
+      "notes": "Lionsgate/Marvel Animated Features; unavailable to stream in US.",
+      "seasons": null
+    },
+    {
+      "id": "s084",
+      "decade": "2010s",
+      "year": "2010",
+      "sortYear": 2010,
+      "title": "Justice League: Crisis on Two Earths",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Crime Syndicate story.",
+      "seasons": null
+    },
+    {
+      "id": "s085",
+      "decade": "2010s",
+      "year": "2010",
+      "sortYear": 2010,
+      "title": "Batman: Under the Red Hood",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Jason Todd adaptation.",
+      "seasons": null
+    },
+    {
+      "id": "s086",
+      "decade": "2010s",
+      "year": "2010",
+      "sortYear": 2010,
+      "title": "Superman/Batman: Apocalypse",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Supergirl & Darkseid story.",
+      "seasons": null
+    },
+    {
+      "id": "s087",
+      "decade": "2010s",
+      "year": "2010",
+      "sortYear": 2010,
+      "title": "Megamind",
+      "type": "Movie",
+      "universe": "DreamWorks",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DreamWorks theatrical feature.",
+      "seasons": null
+    },
+    {
+      "id": "s088",
+      "decade": "2010s",
+      "year": "2010–2012",
+      "sortYear": 2010,
+      "title": "The Avengers: Earth's Mightiest Heroes",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Acclaimed 2-season Avengers series.",
+      "seasons": 2
+    },
+    {
+      "id": "s089",
+      "decade": "2010s",
+      "year": "2010–2022",
+      "sortYear": 2010,
+      "title": "Young Justice",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV",
+      "access": "Subscription",
+      "notes": "Four seasons across Cartoon Network, DC Universe, and HBO Max.",
+      "seasons": 4
+    },
+    {
+      "id": "s090",
+      "decade": "2010s",
+      "year": "2011",
+      "sortYear": 2011,
+      "title": "Thor: Tales of Asgard",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US (DVD/Blu-ray)",
+      "access": "Physical/Unavailable",
+      "notes": "Lionsgate/Marvel Animated Features; unavailable to stream in US.",
+      "seasons": null
+    },
+    {
+      "id": "s091",
+      "decade": "2010s",
+      "year": "2011",
+      "sortYear": 2011,
+      "title": "All-Star Superman",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Grant Morrison adaptation.",
+      "seasons": null
+    },
+    {
+      "id": "s092",
+      "decade": "2010s",
+      "year": "2011",
+      "sortYear": 2011,
+      "title": "Green Lantern: Emerald Knights",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max, Cinemax; Rent/Buy on digital",
+      "access": "Subscription",
+      "notes": "Green Lantern Corps anthology.",
+      "seasons": null
+    },
+    {
+      "id": "s093",
+      "decade": "2010s",
+      "year": "2011",
+      "sortYear": 2011,
+      "title": "Batman: Year One",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Frank Miller adaptation.",
+      "seasons": null
+    },
+    {
+      "id": "s094",
+      "decade": "2010s",
+      "year": "2011–2013",
+      "sortYear": 2011,
+      "title": "Green Lantern: The Animated Series",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on Tubi; Buy on digital",
+      "access": "Free w/ Ads",
+      "notes": "CGI Cartoon Network series.",
+      "seasons": 1
+    },
+    {
+      "id": "s095",
+      "decade": "2010s",
+      "year": "2012",
+      "sortYear": 2012,
+      "title": "Justice League: Doom",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Tower of Babel adaptation.",
+      "seasons": null
+    },
+    {
+      "id": "s096",
+      "decade": "2010s",
+      "year": "2012",
+      "sortYear": 2012,
+      "title": "Superman vs. The Elite",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Adaptation of Action Comics #775.",
+      "seasons": null
+    },
+    {
+      "id": "s097",
+      "decade": "2010s",
+      "year": "2012",
+      "sortYear": 2012,
+      "title": "Batman: The Dark Knight Returns – Part 1",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Frank Miller adaptation, Part 1.",
+      "seasons": null
+    },
+    {
+      "id": "s098",
+      "decade": "2010s",
+      "year": "2012–2017",
+      "sortYear": 2012,
+      "title": "Ultimate Spider-Man",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Disney XD series.",
+      "seasons": 4
+    },
+    {
+      "id": "s099",
+      "decade": "2010s",
+      "year": "2012–2017",
+      "sortYear": 2012,
+      "title": "Teenage Mutant Ninja Turtles",
+      "type": "TV",
+      "universe": "TMNT",
+      "whereToWatch": "Paramount+, Netflix; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Nickelodeon CGI series.",
+      "seasons": 5
+    },
+    {
+      "id": "s100",
+      "decade": "2010s",
+      "year": "2013",
+      "sortYear": 2013,
+      "title": "Batman: The Dark Knight Returns – Part 2",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Frank Miller adaptation, Part 2.",
+      "seasons": null
+    },
+    {
+      "id": "s101",
+      "decade": "2010s",
+      "year": "2013",
+      "sortYear": 2013,
+      "title": "Superman: Unbound",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Brainiac storyline.",
+      "seasons": null
+    },
+    {
+      "id": "s102",
+      "decade": "2010s",
+      "year": "2013",
+      "sortYear": 2013,
+      "title": "Justice League: The Flashpoint Paradox",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV",
+      "access": "Subscription",
+      "notes": "Launches the DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s103",
+      "decade": "2010s",
+      "year": "2013",
+      "sortYear": 2013,
+      "title": "Lego Batman: The Movie – DC Super Heroes Unite",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Lego DC movie.",
+      "seasons": null
+    },
+    {
+      "id": "s104",
+      "decade": "2010s",
+      "year": "2013",
+      "sortYear": 2013,
+      "title": "Iron Man: Rise of Technovore",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Free w/ Ads on The Roku Channel; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Madhouse anime DTV.",
+      "seasons": null
+    },
+    {
+      "id": "s105",
+      "decade": "2010s",
+      "year": "2013",
+      "sortYear": 2013,
+      "title": "Iron Man & Hulk: Heroes United",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Marvel CGI team-up.",
+      "seasons": null
+    },
+    {
+      "id": "s106",
+      "decade": "2010s",
+      "year": "2013",
+      "sortYear": 2013,
+      "title": "Beware the Batman",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "CGI Batman series.",
+      "seasons": 1
+    },
+    {
+      "id": "s107",
+      "decade": "2010s",
+      "year": "2013–present",
+      "sortYear": 2013,
+      "title": "Teen Titans Go!",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max, Hulu (Season 9 arrives Dec 28, 2026)",
+      "access": "Subscription",
+      "notes": "Longest-running DC animated series.",
+      "seasons": 9,
+      "seasonNote": "Ongoing; 9 seasons released through 2026."
+    },
+    {
+      "id": "s108",
+      "decade": "2010s",
+      "year": "2013–2015",
+      "sortYear": 2013,
+      "title": "Hulk and the Agents of S.M.A.S.H.",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on digital",
+      "access": "Subscription",
+      "notes": "Disney XD series.",
+      "seasons": 2
+    },
+    {
+      "id": "s109",
+      "decade": "2010s",
+      "year": "2013–2019",
+      "sortYear": 2013,
+      "title": "Avengers Assemble",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Disney XD series.",
+      "seasons": 5
+    },
+    {
+      "id": "s110",
+      "decade": "2010s",
+      "year": "2014",
+      "sortYear": 2014,
+      "title": "JLA Adventures: Trapped in Time",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "All-ages Justice League movie.",
+      "seasons": null
+    },
+    {
+      "id": "s111",
+      "decade": "2010s",
+      "year": "2014",
+      "sortYear": 2014,
+      "title": "Justice League: War",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s112",
+      "decade": "2010s",
+      "year": "2014",
+      "sortYear": 2014,
+      "title": "Son of Batman",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAMU; introduces Damian Wayne.",
+      "seasons": null
+    },
+    {
+      "id": "s113",
+      "decade": "2010s",
+      "year": "2014",
+      "sortYear": 2014,
+      "title": "Batman: Assault on Arkham",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Arkhamverse Suicide Squad film.",
+      "seasons": null
+    },
+    {
+      "id": "s114",
+      "decade": "2010s",
+      "year": "2014",
+      "sortYear": 2014,
+      "title": "Avengers Confidential: Black Widow & Punisher",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Free w/ Ads on YouTube Free, Tubi; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Madhouse anime DTV.",
+      "seasons": null
+    },
+    {
+      "id": "s115",
+      "decade": "2010s",
+      "year": "2014",
+      "sortYear": 2014,
+      "title": "Iron Man & Captain America: Heroes United",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Marvel CGI team-up.",
+      "seasons": null
+    },
+    {
+      "id": "s116",
+      "decade": "2010s",
+      "year": "2014",
+      "sortYear": 2014,
+      "title": "Big Hero 6",
+      "type": "Movie",
+      "universe": "Disney / Pixar",
+      "whereToWatch": "Disney+; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Walt Disney Animation Studios.",
+      "seasons": null
+    },
+    {
+      "id": "s117",
+      "decade": "2010s",
+      "year": "2015",
+      "sortYear": 2015,
+      "title": "Justice League: Throne of Atlantis",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s118",
+      "decade": "2010s",
+      "year": "2015",
+      "sortYear": 2015,
+      "title": "Batman vs. Robin",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAMU; Court of Owls.",
+      "seasons": null
+    },
+    {
+      "id": "s119",
+      "decade": "2010s",
+      "year": "2015",
+      "sortYear": 2015,
+      "title": "Justice League: Gods and Monsters",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; History Vault; Rent/Buy on digital",
+      "access": "Free w/ Ads",
+      "notes": "Bruce Timm alternate-universe Justice League.",
+      "seasons": null
+    },
+    {
+      "id": "s120",
+      "decade": "2010s",
+      "year": "2015",
+      "sortYear": 2015,
+      "title": "Batman Unlimited: Animal Instincts",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Batman Unlimited series.",
+      "seasons": null
+    },
+    {
+      "id": "s121",
+      "decade": "2010s",
+      "year": "2015",
+      "sortYear": 2015,
+      "title": "Batman Unlimited: Monster Mayhem",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Batman Unlimited series.",
+      "seasons": null
+    },
+    {
+      "id": "s122",
+      "decade": "2010s",
+      "year": "2015",
+      "sortYear": 2015,
+      "title": "Vixen",
+      "type": "Web",
+      "universe": "DC",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "CW Seed Arrowverse web series; unavailable to stream in US.",
+      "seasons": 2
+    },
+    {
+      "id": "s123",
+      "decade": "2010s",
+      "year": "2015–2018",
+      "sortYear": 2015,
+      "title": "DC Super Hero Girls",
+      "type": "Web",
+      "universe": "DC",
+      "whereToWatch": "Verify on YouTube / JustWatch (web shorts)",
+      "access": "Unverified",
+      "notes": "Original 2015–2018 web series (TV specials/movies available to buy digitally).",
+      "seasons": 5
+    },
+    {
+      "id": "s124",
+      "decade": "2010s",
+      "year": "2015–2019",
+      "sortYear": 2015,
+      "title": "Guardians of the Galaxy",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Disney XD series.",
+      "seasons": 3
+    },
+    {
+      "id": "s125",
+      "decade": "2010s",
+      "year": "2015–present",
+      "sortYear": 2015,
+      "title": "Miraculous: Tales of Ladybug & Cat Noir",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Disney+, Netflix, fuboTV, YouTube TV, DisneyNOW",
+      "access": "Subscription",
+      "notes": "French/international superhero phenomenon.",
+      "seasons": 7,
+      "seasonNote": "Ongoing; Season 7 aired in 2026."
+    },
+    {
+      "id": "s126",
+      "decade": "2010s",
+      "year": "2016",
+      "sortYear": 2016,
+      "title": "Batman: Bad Blood",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s127",
+      "decade": "2010s",
+      "year": "2016",
+      "sortYear": 2016,
+      "title": "Justice League vs. Teen Titans",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s128",
+      "decade": "2010s",
+      "year": "2016",
+      "sortYear": 2016,
+      "title": "Batman: The Killing Joke",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Also had limited theatrical run.",
+      "seasons": null
+    },
+    {
+      "id": "s129",
+      "decade": "2010s",
+      "year": "2016",
+      "sortYear": 2016,
+      "title": "Batman: Return of the Caped Crusaders",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "1966 Adam West Batman tribute.",
+      "seasons": null
+    },
+    {
+      "id": "s130",
+      "decade": "2010s",
+      "year": "2016",
+      "sortYear": 2016,
+      "title": "Batman Unlimited: Mechs vs. Mutants",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Batman Unlimited series.",
+      "seasons": null
+    },
+    {
+      "id": "s131",
+      "decade": "2010s",
+      "year": "2016",
+      "sortYear": 2016,
+      "title": "Hulk: Where Monsters Dwell",
+      "type": "DTV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Halloween Marvel animated movie.",
+      "seasons": null
+    },
+    {
+      "id": "s132",
+      "decade": "2010s",
+      "year": "2016–2018",
+      "sortYear": 2016,
+      "title": "Justice League Action",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Buy on digital (no free streaming; verify store on JustWatch)",
+      "access": "Rent/Buy",
+      "notes": "11-minute Cartoon Network shorts; listed on 2 paid digital services & DVD.",
+      "seasons": 1
+    },
+    {
+      "id": "s133",
+      "decade": "2010s",
+      "year": "2016–2019",
+      "sortYear": 2016,
+      "title": "The Powerpuff Girls",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Hulu; Buy on Prime Video",
+      "access": "Subscription",
+      "notes": "2016 TV reboot.",
+      "seasons": 3
+    },
+    {
+      "id": "s134",
+      "decade": "2010s",
+      "year": "2016–2021",
+      "sortYear": 2016,
+      "title": "Ben 10",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "YouTube TV; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "2016 TV reboot.",
+      "seasons": 4
+    },
+    {
+      "id": "s135",
+      "decade": "2010s",
+      "year": "2017",
+      "sortYear": 2017,
+      "title": "Justice League Dark",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s136",
+      "decade": "2010s",
+      "year": "2017",
+      "sortYear": 2017,
+      "title": "Teen Titans: The Judas Contract",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s137",
+      "decade": "2010s",
+      "year": "2017",
+      "sortYear": 2017,
+      "title": "Batman and Harley Quinn",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAU-style film.",
+      "seasons": null
+    },
+    {
+      "id": "s138",
+      "decade": "2010s",
+      "year": "2017",
+      "sortYear": 2017,
+      "title": "Batman vs. Two-Face",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "1966 Batman sequel featuring William Shatner.",
+      "seasons": null
+    },
+    {
+      "id": "s139",
+      "decade": "2010s",
+      "year": "2017",
+      "sortYear": 2017,
+      "title": "The Lego Batman Movie",
+      "type": "Movie",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Theatrical Lego feature.",
+      "seasons": null
+    },
+    {
+      "id": "s140",
+      "decade": "2010s",
+      "year": "2017–2020",
+      "sortYear": 2017,
+      "title": "Marvel's Spider-Man",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Free w/ Ads on The Roku Channel",
+      "access": "Subscription",
+      "notes": "Disney XD series.",
+      "seasons": 3
+    },
+    {
+      "id": "s141",
+      "decade": "2010s",
+      "year": "2017–2021",
+      "sortYear": 2017,
+      "title": "Big Hero 6: The Series",
+      "type": "TV",
+      "universe": "Disney / Pixar",
+      "whereToWatch": "Disney+; Buy on Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "TV sequel to the 2014 film.",
+      "seasons": 3
+    },
+    {
+      "id": "s142",
+      "decade": "2010s",
+      "year": "2018",
+      "sortYear": 2018,
+      "title": "Batman: Gotham by Gaslight",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Elseworlds Victorian Batman.",
+      "seasons": null
+    },
+    {
+      "id": "s143",
+      "decade": "2010s",
+      "year": "2018",
+      "sortYear": 2018,
+      "title": "Suicide Squad: Hell to Pay",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s144",
+      "decade": "2010s",
+      "year": "2018",
+      "sortYear": 2018,
+      "title": "The Death of Superman",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s145",
+      "decade": "2010s",
+      "year": "2018",
+      "sortYear": 2018,
+      "title": "Batman Ninja",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Anime feature.",
+      "seasons": null
+    },
+    {
+      "id": "s146",
+      "decade": "2010s",
+      "year": "2018",
+      "sortYear": 2018,
+      "title": "Teen Titans Go! To the Movies",
+      "type": "Movie",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Theatrical feature.",
+      "seasons": null
+    },
+    {
+      "id": "s147",
+      "decade": "2010s",
+      "year": "2018",
+      "sortYear": 2018,
+      "title": "Incredibles 2",
+      "type": "Movie",
+      "universe": "Disney / Pixar",
+      "whereToWatch": "Disney+; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Pixar.",
+      "seasons": null
+    },
+    {
+      "id": "s148",
+      "decade": "2010s",
+      "year": "2018",
+      "sortYear": 2018,
+      "title": "Spider-Man: Into the Spider-Verse",
+      "type": "Movie",
+      "universe": "Marvel",
+      "whereToWatch": "fuboTV; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Sony Pictures Animation.",
+      "seasons": null
+    },
+    {
+      "id": "s149",
+      "decade": "2010s",
+      "year": "2018",
+      "sortYear": 2018,
+      "title": "Marvel Rising: Secret Warriors",
+      "type": "Movie",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "TV movie.",
+      "seasons": null
+    },
+    {
+      "id": "s150",
+      "decade": "2010s",
+      "year": "2018–2019",
+      "sortYear": 2018,
+      "title": "Rise of the Teenage Mutant Ninja Turtles",
+      "type": "TV",
+      "universe": "TMNT",
+      "whereToWatch": "Paramount+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Remaining episodes aired in 2020.",
+      "seasons": 2
+    },
+    {
+      "id": "s151",
+      "decade": "2010s",
+      "year": "2019",
+      "sortYear": 2019,
+      "title": "Reign of the Supermen",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DCAMU sequel to The Death of Superman.",
+      "seasons": null
+    },
+    {
+      "id": "s152",
+      "decade": "2010s",
+      "year": "2019",
+      "sortYear": 2019,
+      "title": "Justice League vs. the Fatal Five",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAU return film.",
+      "seasons": null
+    },
+    {
+      "id": "s153",
+      "decade": "2010s",
+      "year": "2019",
+      "sortYear": 2019,
+      "title": "Batman: Hush",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s154",
+      "decade": "2010s",
+      "year": "2019",
+      "sortYear": 2019,
+      "title": "Wonder Woman: Bloodlines",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "DCAMU.",
+      "seasons": null
+    },
+    {
+      "id": "s155",
+      "decade": "2010s",
+      "year": "2019",
+      "sortYear": 2019,
+      "title": "Constantine: City of Demons – The Movie",
+      "type": "Streaming",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DCAMU; originally CW Seed.",
+      "seasons": null
+    },
+    {
+      "id": "s156",
+      "decade": "2010s",
+      "year": "2019",
+      "sortYear": 2019,
+      "title": "Batman vs. Teenage Mutant Ninja Turtles",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DC / TMNT crossover.",
+      "seasons": null
+    },
+    {
+      "id": "s157",
+      "decade": "2010s",
+      "year": "2019",
+      "sortYear": 2019,
+      "title": "Teen Titans Go! vs. Teen Titans",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Crossover between 2013 & 2003 Teen Titans.",
+      "seasons": null
+    },
+    {
+      "id": "s158",
+      "decade": "2010s",
+      "year": "2019–2021",
+      "sortYear": 2019,
+      "title": "DC Super Hero Girls",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "Lauren Faust Cartoon Network series; unavailable to stream in US.",
+      "seasons": 2
+    },
+    {
+      "id": "s159",
+      "decade": "2010s",
+      "year": "2019–2025",
+      "sortYear": 2019,
+      "title": "Harley Quinn",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Adult animated, 5 seasons.",
+      "seasons": 5
+    },
+    {
+      "id": "s160",
+      "decade": "2020s",
+      "year": "2020",
+      "sortYear": 2020,
+      "title": "Superman: Red Son",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Free w/ Ads on YouTube Free; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Free w/ Ads",
+      "notes": "Elseworlds Soviet Superman.",
+      "seasons": null
+    },
+    {
+      "id": "s161",
+      "decade": "2020s",
+      "year": "2020",
+      "sortYear": 2020,
+      "title": "Justice League Dark: Apokolips War",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "DCAMU finale.",
+      "seasons": null
+    },
+    {
+      "id": "s162",
+      "decade": "2020s",
+      "year": "2020",
+      "sortYear": 2020,
+      "title": "Superman: Man of Tomorrow",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Launches the Tomorrowverse.",
+      "seasons": null
+    },
+    {
+      "id": "s163",
+      "decade": "2020s",
+      "year": "2020",
+      "sortYear": 2020,
+      "title": "Batman: Death in the Family",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DC Showcase interactive short/feature.",
+      "seasons": null
+    },
+    {
+      "id": "s164",
+      "decade": "2020s",
+      "year": "2020",
+      "sortYear": 2020,
+      "title": "Deathstroke: Knights & Dragons: The Movie",
+      "type": "Streaming",
+      "universe": "DC",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "CW Seed feature; unavailable to stream in US.",
+      "seasons": null
+    },
+    {
+      "id": "s165",
+      "decade": "2020s",
+      "year": "2021",
+      "sortYear": 2021,
+      "title": "Batman: Soul of the Dragon",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "1970s martial arts Elseworlds.",
+      "seasons": null
+    },
+    {
+      "id": "s166",
+      "decade": "2020s",
+      "year": "2021",
+      "sortYear": 2021,
+      "title": "Justice Society: World War II",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Tomorrowverse.",
+      "seasons": null
+    },
+    {
+      "id": "s167",
+      "decade": "2020s",
+      "year": "2021",
+      "sortYear": 2021,
+      "title": "Batman: The Long Halloween, Part One",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Tomorrowverse.",
+      "seasons": null
+    },
+    {
+      "id": "s168",
+      "decade": "2020s",
+      "year": "2021",
+      "sortYear": 2021,
+      "title": "Batman: The Long Halloween, Part Two",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Tomorrowverse.",
+      "seasons": null
+    },
+    {
+      "id": "s169",
+      "decade": "2020s",
+      "year": "2021",
+      "sortYear": 2021,
+      "title": "Injustice",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Based on the video game/comic.",
+      "seasons": null
+    },
+    {
+      "id": "s170",
+      "decade": "2020s",
+      "year": "2021",
+      "sortYear": 2021,
+      "title": "M.O.D.O.K.",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Hulu; Buy on Prime Video",
+      "access": "Subscription",
+      "notes": "Marvel/Hulu stop-motion comedy.",
+      "seasons": 1
+    },
+    {
+      "id": "s171",
+      "decade": "2020s",
+      "year": "2021",
+      "sortYear": 2021,
+      "title": "Aquaman: King of Atlantis",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "3-part TV miniseries (often sold as a movie compilation).",
+      "seasons": 1,
+      "seasonNote": "Three-part miniseries."
+    },
+    {
+      "id": "s172",
+      "decade": "2020s",
+      "year": "2021–2024",
+      "sortYear": 2021,
+      "title": "What If...?",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "MCU animated anthology (3 seasons).",
+      "seasons": 3
+    },
+    {
+      "id": "s173",
+      "decade": "2020s",
+      "year": "2021–2024",
+      "sortYear": 2021,
+      "title": "Hit-Monkey",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Hulu",
+      "access": "Subscription",
+      "notes": "Marvel/Hulu adult animated series.",
+      "seasons": 2
+    },
+    {
+      "id": "s174",
+      "decade": "2020s",
+      "year": "2021–present",
+      "sortYear": 2021,
+      "title": "Invincible",
+      "type": "TV",
+      "universe": "Image / WildStorm",
+      "whereToWatch": "Prime Video (also Free w/ Ads on Prime Video Free w/ Ads)",
+      "access": "Subscription",
+      "notes": "Amazon; seasons 1–4 out through 2026.",
+      "seasons": 4,
+      "seasonNote": "Seasons 1-4 released; Season 5 arrives Feb. 17, 2027."
+    },
+    {
+      "id": "s175",
+      "decade": "2020s",
+      "year": "2021–present",
+      "sortYear": 2021,
+      "title": "Spidey and His Amazing Friends",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+, Hulu, fuboTV, YouTube TV, DisneyNOW",
+      "access": "Subscription",
+      "notes": "Preschool series.",
+      "seasons": 5,
+      "seasonNote": "Ongoing; Season 5 began in 2026."
+    },
+    {
+      "id": "s176",
+      "decade": "2020s",
+      "year": "2022",
+      "sortYear": 2022,
+      "title": "Catwoman: Hunted",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home, Plex",
+      "access": "Rent/Buy",
+      "notes": "Anime-style heist film.",
+      "seasons": null
+    },
+    {
+      "id": "s177",
+      "decade": "2020s",
+      "year": "2022",
+      "sortYear": 2022,
+      "title": "Green Lantern: Beware My Power",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max, Cinemax; Rent/Buy on digital",
+      "access": "Subscription",
+      "notes": "Tomorrowverse; John Stewart lead.",
+      "seasons": null
+    },
+    {
+      "id": "s178",
+      "decade": "2020s",
+      "year": "2022",
+      "sortYear": 2022,
+      "title": "Batman and Superman: Battle of the Super Sons",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home, Plex",
+      "access": "Rent/Buy",
+      "notes": "CGI feature.",
+      "seasons": null
+    },
+    {
+      "id": "s179",
+      "decade": "2020s",
+      "year": "2022",
+      "sortYear": 2022,
+      "title": "Teen Titans Go! & DC Super Hero Girls: Mayhem in the Multiverse",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Crossover feature.",
+      "seasons": null
+    },
+    {
+      "id": "s180",
+      "decade": "2020s",
+      "year": "2022",
+      "sortYear": 2022,
+      "title": "The Boys Presents: Diabolical",
+      "type": "Streaming",
+      "universe": "Original / Other",
+      "whereToWatch": "Prime Video",
+      "access": "Subscription",
+      "notes": "Amazon adult animated anthology.",
+      "seasons": null
+    },
+    {
+      "id": "s181",
+      "decade": "2020s",
+      "year": "2022",
+      "sortYear": 2022,
+      "title": "DC League of Super-Pets",
+      "type": "Movie",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Theatrical animated comedy.",
+      "seasons": null
+    },
+    {
+      "id": "s182",
+      "decade": "2020s",
+      "year": "2022",
+      "sortYear": 2022,
+      "title": "Rise of the Teenage Mutant Ninja Turtles: The Movie",
+      "type": "Streaming",
+      "universe": "TMNT",
+      "whereToWatch": "Netflix",
+      "access": "Subscription",
+      "notes": "Netflix Original movie.",
+      "seasons": null
+    },
+    {
+      "id": "s183",
+      "decade": "2020s",
+      "year": "2022–2026",
+      "sortYear": 2022,
+      "title": "Batwheels",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max, Netflix, YouTube TV; Buy on Prime Video, Apple TV",
+      "access": "Subscription",
+      "notes": "Preschool series.",
+      "seasons": 4,
+      "seasonNote": "Season 4 premiered Nov. 27, 2026."
+    },
+    {
+      "id": "s184",
+      "decade": "2020s",
+      "year": "2023",
+      "sortYear": 2023,
+      "title": "Legion of Super-Heroes",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home, Plex",
+      "access": "Rent/Buy",
+      "notes": "Tomorrowverse.",
+      "seasons": null
+    },
+    {
+      "id": "s185",
+      "decade": "2020s",
+      "year": "2023",
+      "sortYear": 2023,
+      "title": "Batman: The Doom That Came to Gotham",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV",
+      "access": "Subscription",
+      "notes": "Lovecraftian Elseworlds.",
+      "seasons": null
+    },
+    {
+      "id": "s186",
+      "decade": "2020s",
+      "year": "2023",
+      "sortYear": 2023,
+      "title": "Justice League: Warworld",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Tomorrowverse.",
+      "seasons": null
+    },
+    {
+      "id": "s187",
+      "decade": "2020s",
+      "year": "2023",
+      "sortYear": 2023,
+      "title": "Justice League x RWBY: Super Heroes & Huntsmen, Part One",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "DC / RWBY crossover Part 1.",
+      "seasons": null
+    },
+    {
+      "id": "s188",
+      "decade": "2020s",
+      "year": "2023",
+      "sortYear": 2023,
+      "title": "Justice League x RWBY: Super Heroes & Huntsmen, Part Two",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV",
+      "access": "Subscription",
+      "notes": "DC / RWBY crossover Part 2.",
+      "seasons": null
+    },
+    {
+      "id": "s189",
+      "decade": "2020s",
+      "year": "2023",
+      "sortYear": 2023,
+      "title": "Merry Little Batman",
+      "type": "Streaming",
+      "universe": "DC",
+      "whereToWatch": "Prime Video (also Free w/ Ads on Prime Video Free w/ Ads)",
+      "access": "Subscription",
+      "notes": "Prime Video Original holiday film.",
+      "seasons": null
+    },
+    {
+      "id": "s190",
+      "decade": "2020s",
+      "year": "2023",
+      "sortYear": 2023,
+      "title": "Spider-Man: Across the Spider-Verse",
+      "type": "Movie",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+, Prime Video, HBO Max Amazon Channel, fuboTV, FXNow",
+      "access": "Subscription",
+      "notes": "Sony Pictures Animation.",
+      "seasons": null
+    },
+    {
+      "id": "s191",
+      "decade": "2020s",
+      "year": "2023",
+      "sortYear": 2023,
+      "title": "Teenage Mutant Ninja Turtles: Mutant Mayhem",
+      "type": "Movie",
+      "universe": "TMNT",
+      "whereToWatch": "Paramount+; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Theatrical reboot.",
+      "seasons": null
+    },
+    {
+      "id": "s192",
+      "decade": "2020s",
+      "year": "2023",
+      "sortYear": 2023,
+      "title": "Ladybug & Cat Noir: The Movie",
+      "type": "Movie",
+      "universe": "Original / Other",
+      "whereToWatch": "Netflix",
+      "access": "Subscription",
+      "notes": "Miraculous theatrical musical adaptation.",
+      "seasons": null
+    },
+    {
+      "id": "s193",
+      "decade": "2020s",
+      "year": "2023–2025",
+      "sortYear": 2023,
+      "title": "Moon Girl and Devil Dinosaur",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Disney Channel / Marvel series.",
+      "seasons": 2
+    },
+    {
+      "id": "s194",
+      "decade": "2020s",
+      "year": "2023–present",
+      "sortYear": 2023,
+      "title": "My Adventures with Superman",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max, YouTube TV, Adult Swim (also Free w/ Ads on Adult Swim)",
+      "access": "Subscription",
+      "notes": "Season 3 premiered June 2026.",
+      "seasons": 3
+    },
+    {
+      "id": "s195",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Justice League: Crisis on Infinite Earths – Part One",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Tomorrowverse finale trilogy, Part 1.",
+      "seasons": null
+    },
+    {
+      "id": "s196",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Justice League: Crisis on Infinite Earths – Part Two",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Plex",
+      "access": "Rent/Buy",
+      "notes": "Tomorrowverse finale trilogy, Part 2.",
+      "seasons": null
+    },
+    {
+      "id": "s197",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Justice League: Crisis on Infinite Earths – Part Three",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Rent/Buy on Prime Video, Apple TV, Fandango at Home, Plex",
+      "access": "Rent/Buy",
+      "notes": "Tomorrowverse finale trilogy, Part 3.",
+      "seasons": null
+    },
+    {
+      "id": "s198",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Watchmen Chapter I",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Two-part animated Watchmen adaptation, Part 1.",
+      "seasons": null
+    },
+    {
+      "id": "s199",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Watchmen Chapter II",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Rent/Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Two-part animated Watchmen adaptation, Part 2.",
+      "seasons": null
+    },
+    {
+      "id": "s200",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Megamind vs. the Doom Syndicate",
+      "type": "Streaming",
+      "universe": "DreamWorks",
+      "whereToWatch": "Peacock",
+      "access": "Subscription",
+      "notes": "Peacock Original sequel movie.",
+      "seasons": null
+    },
+    {
+      "id": "s201",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Megamind Rules!",
+      "type": "TV",
+      "universe": "DreamWorks",
+      "whereToWatch": "Peacock",
+      "access": "Subscription",
+      "notes": "Peacock Original series.",
+      "seasons": 1
+    },
+    {
+      "id": "s202",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Suicide Squad Isekai",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max, Hulu; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Anime series by Wit Studio.",
+      "seasons": 1
+    },
+    {
+      "id": "s203",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Kite Man: Hell Yeah!",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Harley Quinn spinoff.",
+      "seasons": 1
+    },
+    {
+      "id": "s204",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Invincible Fight Girl",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "HBO Max, YouTube TV, Adult Swim (also Free w/ Ads on Adult Swim)",
+      "access": "Subscription",
+      "notes": "Adult Swim original.",
+      "seasons": 1
+    },
+    {
+      "id": "s205",
+      "decade": "2020s",
+      "year": "2024",
+      "sortYear": 2024,
+      "title": "Creature Commandos",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Season 1 ran Dec. 2024–Jan. 2025; kicks off James Gunn's DCU.",
+      "seasons": 1,
+      "seasonNote": "Season 2 expected 2027."
+    },
+    {
+      "id": "s206",
+      "decade": "2020s",
+      "year": "2024–2025",
+      "sortYear": 2024,
+      "title": "Tales of the Teenage Mutant Ninja Turtles",
+      "type": "TV",
+      "universe": "TMNT",
+      "whereToWatch": "Paramount+, Netflix",
+      "access": "Subscription",
+      "notes": "Mutant Mayhem spinoff series.",
+      "seasons": 2
+    },
+    {
+      "id": "s207",
+      "decade": "2020s",
+      "year": "2024–present",
+      "sortYear": 2024,
+      "title": "X-Men '97",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "Season 2 ran July–Aug. 2026.",
+      "seasons": 2
+    },
+    {
+      "id": "s208",
+      "decade": "2020s",
+      "year": "2024–present",
+      "sortYear": 2024,
+      "title": "Batman: Caped Crusader",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Prime Video (also Free w/ Ads on Prime Video Free w/ Ads)",
+      "access": "Subscription",
+      "notes": "Season 2 premiered July 2026.",
+      "seasons": 2
+    },
+    {
+      "id": "s209",
+      "decade": "2020s",
+      "year": "2025",
+      "sortYear": 2025,
+      "title": "Your Friendly Neighborhood Spider-Man",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "Season 2 arrives Jan. 13, 2027.",
+      "seasons": 1,
+      "seasonNote": "Season 2 arrives Jan. 13, 2027."
+    },
+    {
+      "id": "s210",
+      "decade": "2020s",
+      "year": "2025",
+      "sortYear": 2025,
+      "title": "Iyanu",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "HBO Max, YouTube TV",
+      "access": "Subscription",
+      "notes": "Cartoon Network; season 2 began in 2026.",
+      "seasons": 2
+    },
+    {
+      "id": "s211",
+      "decade": "2020s",
+      "year": "2025",
+      "sortYear": 2025,
+      "title": "Eyes of Wakanda",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "Marvel Animation anthology.",
+      "seasons": 1
+    },
+    {
+      "id": "s212",
+      "decade": "2020s",
+      "year": "2025",
+      "sortYear": 2025,
+      "title": "Marvel Zombies",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "TV-MA animated miniseries.",
+      "seasons": 1
+    },
+    {
+      "id": "s213",
+      "decade": "2020s",
+      "year": "2025",
+      "sortYear": 2025,
+      "title": "Iron Man and His Awesome Friends",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "Preschool series; new Season 1 episodes added Dec 2026.",
+      "seasons": 1
+    },
+    {
+      "id": "s214",
+      "decade": "2020s",
+      "year": "2025",
+      "sortYear": 2025,
+      "title": "Bat-Fam",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "Prime Video; Buy on Prime Video",
+      "access": "Subscription",
+      "notes": "DC/Prime Video spinoff of Merry Little Batman.",
+      "seasons": 1
+    },
+    {
+      "id": "s215",
+      "decade": "2020s",
+      "year": "2025",
+      "sortYear": 2025,
+      "title": "Batman Ninja vs. Yakuza League",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Anime sequel to Batman Ninja.",
+      "seasons": null
+    },
+    {
+      "id": "s216",
+      "decade": "2020s",
+      "year": "2025",
+      "sortYear": 2025,
+      "title": "Aztec Batman: Clash of Empires",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Subscription",
+      "notes": "Movie in Mexico; DTV in US (arrived on HBO Max Dec 2025).",
+      "seasons": null
+    },
+    {
+      "id": "s217",
+      "decade": "2020s",
+      "year": "2026",
+      "sortYear": 2026,
+      "title": "Batman: Knightfall – Part 1",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV",
+      "access": "Subscription",
+      "notes": "Released Aug. 25, 2026; landed on HBO Max Dec. 7, 2026.",
+      "seasons": null
+    },
+    {
+      "id": "s218",
+      "decade": "2020s",
+      "year": "2026",
+      "sortYear": 2026,
+      "title": "Batman: Knightfall – Part 2: Knightquest",
+      "type": "DTV",
+      "universe": "DC",
+      "whereToWatch": "Buy on Prime Video, Apple TV, Fandango at Home",
+      "access": "Rent/Buy",
+      "notes": "Released Dec. 15, 2026; digital purchase & disc (expected on HBO Max later).",
+      "seasons": null
+    },
+    {
+      "id": "s219",
+      "decade": "2020s",
+      "year": "2026",
+      "sortYear": 2026,
+      "title": "Teeny Mutant Ninja Turtles",
+      "type": "Web",
+      "universe": "TMNT",
+      "whereToWatch": "YouTube (Free w/ Ads)",
+      "access": "Free w/ Ads",
+      "notes": "YouTube preschool web series.",
+      "seasons": 1,
+      "seasonNote": "Short-form preschool web series."
+    },
+    {
+      "id": "s220",
+      "decade": "2020s",
+      "year": "2026",
+      "sortYear": 2026,
+      "title": "Get Jiro!",
+      "type": "TV",
+      "universe": "DC",
+      "whereToWatch": "HBO Max; Buy on Prime Video, Apple TV",
+      "access": "Subscription",
+      "notes": "Adult Swim; DC graphic novel, more action thriller than superhero.",
+      "seasons": 1
+    }
+  ],
+  "anime": [
+    {
+      "id": "a001",
+      "decade": "2010s",
+      "year": "2010–2011",
+      "sortYear": 2010,
+      "title": "Marvel Anime: Iron Man",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "Madhouse anime; JustWatch confirms not streaming in US.",
+      "seasons": 1
+    },
+    {
+      "id": "a002",
+      "decade": "2010s",
+      "year": "2010–2011",
+      "sortYear": 2010,
+      "title": "Marvel Anime: Wolverine",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Buy on Apple TV",
+      "access": "Rent/Buy",
+      "notes": "Madhouse anime.",
+      "seasons": 1
+    },
+    {
+      "id": "a003",
+      "decade": "2010s",
+      "year": "2010–2011",
+      "sortYear": 2010,
+      "title": "Marvel Anime: X-Men",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "Madhouse anime; JustWatch confirms not streaming in US.",
+      "seasons": 1
+    },
+    {
+      "id": "a004",
+      "decade": "2010s",
+      "year": "2010–2011",
+      "sortYear": 2010,
+      "title": "Marvel Anime: Blade",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Buy on Apple TV",
+      "access": "Rent/Buy",
+      "notes": "Madhouse anime.",
+      "seasons": 1
+    },
+    {
+      "id": "a005",
+      "decade": "2010s",
+      "year": "2011",
+      "sortYear": 2011,
+      "title": "Tiger & Bunny",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Netflix",
+      "access": "Subscription",
+      "notes": "Sunrise corporate-sponsored superhero anime.",
+      "seasons": 1,
+      "seasonNote": "The 2011 series. The sequel Tiger & Bunny 2 (2022) is not part of this entry."
+    },
+    {
+      "id": "a006",
+      "decade": "2010s",
+      "year": "2014–2015",
+      "sortYear": 2014,
+      "title": "Marvel Disk Wars: The Avengers",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Not currently streaming in US",
+      "access": "Physical/Unavailable",
+      "notes": "Toei Animation; unavailable to stream in US.",
+      "seasons": 1
+    },
+    {
+      "id": "a007",
+      "decade": "2010s",
+      "year": "2015–present",
+      "sortYear": 2015,
+      "title": "One-Punch Man",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Hulu",
+      "access": "Subscription",
+      "notes": "Seasons 1–3 streaming on Hulu (sub & dub).",
+      "seasons": 3
+    },
+    {
+      "id": "a008",
+      "decade": "2010s",
+      "year": "2016–2025",
+      "sortYear": 2016,
+      "title": "My Hero Academia",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Crunchyroll",
+      "access": "Subscription",
+      "notes": "Full series including final Season 8 on Crunchyroll.",
+      "seasons": 8,
+      "seasonNote": "Final season is Season 8."
+    },
+    {
+      "id": "a009",
+      "decade": "2010s",
+      "year": "2017–2018",
+      "sortYear": 2017,
+      "title": "Marvel Future Avengers",
+      "type": "TV",
+      "universe": "Marvel",
+      "whereToWatch": "Disney+",
+      "access": "Subscription",
+      "notes": "Madhouse anime series.",
+      "seasons": 2
+    },
+    {
+      "id": "a010",
+      "decade": "2020s",
+      "year": "2021",
+      "sortYear": 2021,
+      "title": "Super Crooks",
+      "type": "TV",
+      "universe": "Original / Other",
+      "whereToWatch": "Netflix",
+      "access": "Subscription",
+      "notes": "Netflix / Studio Bones adaptation of Mark Millar comic.",
+      "seasons": 1
+    }
+  ],
+  "upcoming": [
+    {
+      "id": "u001",
+      "title": "Your Friendly Neighborhood Spider-Man season 2",
+      "window": "Jan. 13, 2027",
+      "type": "TV",
+      "universe": "Marvel",
+      "platform": "Disney+",
+      "notes": "10-episode sophomore season."
+    },
+    {
+      "id": "u002",
+      "title": "Invincible season 5",
+      "window": "Feb. 17, 2027",
+      "type": "TV",
+      "universe": "Image / WildStorm",
+      "platform": "Prime Video",
+      "notes": "Amazon Original."
+    },
+    {
+      "id": "u003",
+      "title": "Spider-Man: Beyond the Spider-Verse",
+      "window": "June 18, 2027",
+      "type": "Movie",
+      "universe": "Marvel",
+      "platform": "Theaters",
+      "notes": "Sony Pictures Animation trilogy finale."
+    },
+    {
+      "id": "u004",
+      "title": "TMNT: Mutant Mayhem sequel",
+      "window": "Aug. 13, 2027",
+      "type": "Movie",
+      "universe": "TMNT",
+      "platform": "Theaters",
+      "notes": "Paramount / Nickelodeon."
+    },
+    {
+      "id": "u005",
+      "title": "Batman: Knightfall – Part 3: KnightsEnd",
+      "window": "2027",
+      "type": "DTV",
+      "universe": "DC",
+      "platform": "TBA (Digital/Disc, then HBO Max)",
+      "notes": "Trilogy finale."
+    },
+    {
+      "id": "u006",
+      "title": "Creature Commandos season 2",
+      "window": "Expected 2027",
+      "type": "TV",
+      "universe": "DC",
+      "platform": "HBO Max",
+      "notes": "HBO Max (current US name; Skydance plans HBO Max/Paramount+ bundle in 2027)."
+    },
+    {
+      "id": "u007",
+      "title": "My Adventures with Green Lantern",
+      "window": "TBA",
+      "type": "TV",
+      "universe": "DC",
+      "platform": "TBA",
+      "notes": "Spinoff in the My Adventures with Superman style."
+    },
+    {
+      "id": "u008",
+      "title": "DC Super Powers",
+      "window": "TBA",
+      "type": "TV",
+      "universe": "DC",
+      "platform": "TBA",
+      "notes": "Upcoming DC animated series."
+    },
+    {
+      "id": "u009",
+      "title": "Starfire!",
+      "window": "TBA",
+      "type": "TV",
+      "universe": "DC",
+      "platform": "TBA",
+      "notes": "Upcoming DC animated series."
+    },
+    {
+      "id": "u010",
+      "title": "Mister Miracle",
+      "window": "TBA",
+      "type": "TV",
+      "universe": "DC",
+      "platform": "TBA",
+      "notes": "Upcoming DC animated series."
+    },
+    {
+      "id": "u011",
+      "title": "Absolute Batman",
+      "window": "TBA",
+      "type": "TBA",
+      "universe": "DC",
+      "platform": "TBA",
+      "notes": "Upcoming DC animated project."
+    },
+    {
+      "id": "u012",
+      "title": "Krypto",
+      "window": "TBA",
+      "type": "TV",
+      "universe": "DC",
+      "platform": "TBA",
+      "notes": "Upcoming DC animated project."
+    },
+    {
+      "id": "u013",
+      "title": "Joker: Laugh Riot (anime)",
+      "window": "TBA",
+      "type": "TV",
+      "universe": "DC",
+      "platform": "TBA",
+      "notes": "Upcoming DC anime."
+    },
+    {
+      "id": "u014",
+      "title": "Avengers: Mightiest Friends",
+      "window": "2027",
+      "type": "TV",
+      "universe": "Marvel",
+      "platform": "Disney+",
+      "notes": "Marvel preschool Avengers series."
+    },
+    {
+      "id": "u015",
+      "title": "Dynamic Duo (animated Robin movie)",
+      "window": "2028",
+      "type": "Movie",
+      "universe": "DC",
+      "platform": "Theaters",
+      "notes": "DC Studios / Swaybox theatrical animated feature."
+    }
+  ]
+}</script>
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById("data").textContent);
+var SEEN_KEY = "sh.seen.v1", THEME_KEY = "sh.theme.v1";
+var TICK = '<svg class="tick" viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="dash" viewBox="0 0 24 24" fill="none" stroke-width="3.6" stroke-linecap="round"><path d="M6 12h12"/></svg>';
+var SMALLTICK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+var items = {};
+DATA.main.forEach(function(x){ items[x.id] = x; });
+DATA.anime.forEach(function(x){ items[x.id] = x; });
+
+function seasonsOf(x){ return (x.seasons && x.seasons > 1) ? x.seasons : 1; }
+function unitKeys(x){
+  var n = seasonsOf(x), k = [];
+  if (n === 1) { k.push(x.id); } else { for (var i = 1; i <= n; i++) k.push(x.id + ":S" + i); }
+  return k;
+}
+var ALL_KEYS = {};
+Object.keys(items).forEach(function(id){ var x = items[id]; ALL_KEYS[id] = 1; unitKeys(x).forEach(function(k){ ALL_KEYS[k] = 1; }); });
+
+// ---- storage ----
+function loadSeen(){
+  var set = {};
+  try {
+    var raw = localStorage.getItem(SEEN_KEY);
+    if (raw) normalizeImport(JSON.parse(raw)).forEach(function(k){ set[k] = 1; });
+  } catch(e) {}
+  return set;
+}
+function saveSeen(){
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify({ version: 1, seen: Object.keys(seen).sort(), savedAt: new Date().toISOString() })); } catch(e) {}
+}
+// Accepts {seen:[...]}, [...], {seen:{key:true}}, or {key:true}. Expands a bare id of a multi-season show to all its seasons.
+function normalizeImport(obj){
+  var arr = [];
+  if (Array.isArray(obj)) arr = obj;
+  else if (obj && typeof obj === "object") {
+    var s = obj.seen !== undefined ? obj.seen : obj;
+    if (Array.isArray(s)) arr = s;
+    else if (s && typeof s === "object") arr = Object.keys(s).filter(function(k){ return s[k]; });
+  }
+  var out = {};
+  arr.forEach(function(k){
+    k = String(k);
+    if (!ALL_KEYS[k]) return;
+    var x = items[k];
+    if (x && seasonsOf(x) > 1) unitKeys(x).forEach(function(u){ out[u] = 1; });
+    else out[k] = 1;
+  });
+  return Object.keys(out);
+}
+var seen = loadSeen();
+
+function doneCount(x){ return unitKeys(x).filter(function(k){ return seen[k]; }).length; }
+function statusOf(x){ var d = doneCount(x), n = seasonsOf(x); return d === 0 ? "none" : (d >= n ? "complete" : "partial"); }
+
+// ---- theme ----
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  document.getElementById("themeBtn").textContent = t === "dark" ? "Light" : "Dark";
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", t === "dark" ? "#100e0c" : "#f3ecdf");
+}
+var theme = "dark";
+try { var st = localStorage.getItem(THEME_KEY); if (st === "light" || st === "dark") theme = st; } catch(e) {}
+applyTheme(theme);
+document.getElementById("themeBtn").addEventListener("click", function(){
+  theme = theme === "dark" ? "light" : "dark";
+  applyTheme(theme);
+  try { localStorage.setItem(THEME_KEY, theme); } catch(e) {}
+});
+
+// ---- state ----
+var state = { tab: "main", q: "", status: "all", decade: "all", access: "all", uni: "all", type: "all" };
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function uniGroup(u){ return (u === "DC" || u === "Marvel" || u === "TMNT") ? u : "Other"; }
+function accessClass(a){ return {"Subscription":"a-sub","Free w/ Ads":"a-free","Rent/Buy":"a-rent","Physical/Unavailable":"a-phys","Unverified":"a-unv"}[a] || "a-unv"; }
+function accessLabel(a){ return a === "Physical/Unavailable" ? "Physical / Unavailable" : a; }
+function accessKey(a){ return a === "Physical/Unavailable" ? "Physical" : a; }
+
+// ---- filter controls ----
+function chip(val, label, group){ return '<button type="button" class="chip" data-group="' + group + '" data-val="' + esc(val) + '" aria-pressed="false">' + esc(label) + '</button>'; }
+document.getElementById("statusRow").innerHTML = '<span class="flabel">Show</span>' + [["all","All"],["unseen","Unseen"],["progress","In Progress"],["seen","Seen"]].map(function(p){ return chip(p[0], p[1], "status"); }).join("");
+document.getElementById("decadeRow").innerHTML = '<span class="flabel">Decade</span>' + ["all","1980s","1990s","2000s","2010s","2020s"].map(function(d){ return chip(d, d === "all" ? "All" : d, "decade"); }).join("");
+function fillSelect(sel, label, opts){
+  sel.innerHTML = '<option value="all">' + esc(label) + ': All</option>' + opts.map(function(o){ return '<option value="' + esc(o[0]) + '">' + esc(label) + ': ' + esc(o[1]) + '</option>'; }).join("");
+}
+fillSelect(document.getElementById("accessSel"), "Access", [["Subscription","Subscription"],["Free w/ Ads","Free w/ Ads"],["Rent/Buy","Rent/Buy"],["Physical","Physical"],["Unverified","Unverified"]]);
+fillSelect(document.getElementById("uniSel"), "Universe", [["DC","DC"],["Marvel","Marvel"],["TMNT","TMNT"],["Other","Other"]]);
+fillSelect(document.getElementById("typeSel"), "Type", [["TV","TV"],["Movie","Movie"],["DTV","DTV"],["Streaming","Streaming"],["Web","Web"]]);
+
+function syncControls(){
+  document.querySelectorAll(".chip[data-group]").forEach(function(b){ b.setAttribute("aria-pressed", String(state[b.dataset.group] === b.dataset.val)); });
+  ["access","uni","type"].forEach(function(g){
+    var sel = document.getElementById(g + "Sel"); sel.value = state[g]; sel.classList.toggle("active", state[g] !== "all");
+  });
+  document.getElementById("decadeRow").style.display = state.tab === "main" ? "" : "none";
+  var up = state.tab === "upcoming";
+  document.getElementById("filters").style.display = up ? "none" : "";
+  document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", String(t.dataset.tab === state.tab)); });
+  var s = document.getElementById("search");
+  s.placeholder = up ? "Search upcoming titles…" : "Search title, year, platform, notes…";
+  document.getElementById("clearSearch").classList.toggle("show", s.value.length > 0);
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ state.tab = t.dataset.tab; render(); window.scrollTo(0, 0); });
+});
+document.querySelectorAll(".chip[data-group]").forEach(function(b){
+  b.addEventListener("click", function(){ state[b.dataset.group] = b.dataset.val; render(); });
+});
+["access","uni","type"].forEach(function(g){
+  document.getElementById(g + "Sel").addEventListener("change", function(e){ state[g] = e.target.value; render(); });
+});
+var searchEl = document.getElementById("search");
+searchEl.addEventListener("input", function(){ state.q = searchEl.value; render(); });
+document.getElementById("clearSearch").addEventListener("click", function(){ searchEl.value = ""; state.q = ""; render(); searchEl.focus(); });
+document.getElementById("resetFilters").addEventListener("click", function(){
+  state.q = ""; searchEl.value = ""; state.status = "all"; state.decade = "all"; state.access = "all"; state.uni = "all"; state.type = "all"; render();
+});
+
+// ---- matching ----
+function norm(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+function matches(x, upcoming){
+  var q = norm(state.q);
+  if (q) {
+    var hay = norm(upcoming ? [x.title, x.window, x.type, x.universe, x.platform, x.notes].join(" ") : [x.title, x.year, x.type, x.universe, x.whereToWatch, x.access, x.notes, x.seasonNote].join(" "));
+    var hayFlat = hay.replace(/ /g, "");
+    var ok = q.split(" ").every(function(w){ return hay.indexOf(w) >= 0; });
+    if (!ok && hayFlat.indexOf(q.replace(/ /g, "")) < 0) return false;
+  }
+  if (upcoming) return true;
+  if (state.status !== "all") {
+    var st = statusOf(x);
+    if (state.status === "seen" && st !== "complete") return false;
+    if (state.status === "unseen" && st === "complete") return false;
+    if (state.status === "progress" && st !== "partial") return false;
+  }
+  if (state.tab === "main" && state.decade !== "all" && x.decade !== state.decade) return false;
+  if (state.access !== "all" && accessKey(x.access) !== state.access) return false;
+  if (state.uni !== "all" && uniGroup(x.universe) !== state.uni) return false;
+  if (state.type !== "all" && x.type !== state.type) return false;
+  return true;
+}
+
+// ---- rendering ----
+function badges(x, upcoming){
+  var h = '<span class="badge">' + esc(x.type) + '</span><span class="badge uni">' + esc(x.universe) + '</span>';
+  if (!upcoming) {
+    h += '<span class="badge ' + accessClass(x.access) + '">' + esc(accessLabel(x.access)) + '</span>';
+    var n = seasonsOf(x);
+    if (n > 1) {
+      var d = doneCount(x);
+      h += '<span class="badge ' + (d >= n ? "done" : "prog") + '" data-seasoncount="' + x.id + '">' + (d >= n ? "✓ " : "") + d + "/" + n + ' seasons</span>';
+    } else if (x.seasons === 1) {
+      h += '<span class="badge">1 season</span>';
+    }
+  }
+  return h;
+}
+function cardHTML(x){
+  var n = seasonsOf(x), d = doneCount(x), st = statusOf(x);
+  var aria = st === "complete" ? "true" : (st === "partial" ? "mixed" : "false");
+  var h = '<article class="card ' + (st === "complete" ? "complete" : st === "partial" ? "partial" : "") + '" data-id="' + x.id + '">';
+  h += '<button type="button" class="check" data-master="' + x.id + '" role="checkbox" aria-checked="' + aria + '" aria-label="' + esc((n > 1 ? "Mark all seasons of " : "Mark seen: ") + x.title) + '"><span class="box">' + TICK + '</span></button>';
+  h += '<div class="body"><div class="headline"><span class="title">' + esc(x.title) + '</span><span class="year">' + esc(x.year) + '</span></div>';
+  h += '<div class="badges">' + badges(x) + '</div>';
+  h += '<div class="where"><b>Where to watch:</b>' + esc(x.whereToWatch) + '</div>';
+  if (x.notes) h += '<div class="note">' + esc(x.notes) + '</div>';
+  if (x.seasonNote) h += '<div class="note">' + esc(x.seasonNote) + '</div>';
+  if (n > 1) {
+    h += '<div class="seasons" role="group" aria-label="Seasons of ' + esc(x.title) + '">';
+    for (var i = 1; i <= n; i++) {
+      var k = x.id + ":S" + i;
+      h += '<button type="button" class="spill" role="checkbox" data-season="' + k + '" aria-checked="' + (seen[k] ? "true" : "false") + '" aria-label="' + esc(x.title + " season " + i) + '"><span class="sb">' + SMALLTICK + '</span>S' + i + '</button>';
+    }
+    h += '</div>';
+  }
+  h += '</div></article>';
+  return h;
+}
+function upHTML(x){
+  return '<article class="upcard" data-id="' + x.id + '"><div class="headline"><span class="title">' + esc(x.title) + '</span></div>' +
+    '<div class="window">Expected: ' + esc(x.window) + '</div>' +
+    '<div class="badges"><span class="badge">' + esc(x.type) + '</span><span class="badge uni">' + esc(x.universe) + '</span></div>' +
+    '<div class="where"><b>Platform:</b>' + esc(x.platform) + '</div>' +
+    (x.notes ? '<div class="note">' + esc(x.notes) + '</div>' : "") + '</article>';
+}
+function decadeHeader(dec, list){
+  var done = list.filter(function(x){ return statusOf(x) === "complete"; }).length;
+  return '<div class="decade" data-decade="' + dec + '"><h2>' + dec + '</h2><span class="dc">' + done + " / " + list.length + ' titles complete</span></div>';
+}
+
+function render(){
+  syncControls();
+  var list = document.getElementById("list"), html = "", shown = 0;
+  if (state.tab === "upcoming") {
+    var ups = DATA.upcoming.filter(function(x){ return matches(x, true); });
+    shown = ups.length;
+    html = '<div class="decade"><h2>Coming Later</h2><span class="dc">' + DATA.upcoming.length + ' announced</span></div>' + ups.map(upHTML).join("");
+    document.getElementById("results").textContent = shown + " of " + DATA.upcoming.length + " upcoming";
+  } else {
+    var src = state.tab === "main" ? DATA.main : DATA.anime;
+    var vis = src.filter(function(x){ return matches(x, false); });
+    shown = vis.length;
+    if (state.tab === "main") {
+      ["1980s","1990s","2000s","2010s","2020s"].forEach(function(dec){
+        var v = vis.filter(function(x){ return x.decade === dec; });
+        if (!v.length) return;
+        html += decadeHeader(dec, src.filter(function(x){ return x.decade === dec; })) + v.map(cardHTML).join("");
+      });
+    } else {
+      html = decadeHeader("Anime", src) + vis.map(cardHTML).join("");
+    }
+    document.getElementById("results").textContent = "Showing " + shown + " of " + src.length;
+  }
+  if (!shown) html += '<div class="empty">No titles match these filters.</div>';
+  list.innerHTML = html;
+  updateProgress();
+}
+
+function updateProgress(){
+  var all = DATA.main.concat(DATA.anime);
+  var titles = 0, units = 0, total = 0;
+  all.forEach(function(x){ if (statusOf(x) === "complete") titles++; units += doneCount(x); total += seasonsOf(x); });
+  document.getElementById("titlesDone").textContent = titles;
+  document.getElementById("titlesTotal").textContent = all.length;
+  document.getElementById("unitsDone").textContent = units;
+  document.getElementById("unitsTotal").textContent = total;
+  var pct = total ? Math.round(units / total * 1000) / 10 : 0;
+  document.getElementById("barFill").style.width = pct + "%";
+  document.getElementById("bar").setAttribute("aria-valuenow", String(pct));
+}
+
+// Update one card in place (keeps scroll position and doesn't rebuild the list)
+function refreshCard(id){
+  var x = items[id];
+  var card = document.querySelector('.card[data-id="' + id + '"]');
+  if (!card) return;
+  var st = statusOf(x), n = seasonsOf(x), d = doneCount(x);
+  card.classList.toggle("complete", st === "complete");
+  card.classList.toggle("partial", st === "partial");
+  card.querySelector("[data-master]").setAttribute("aria-checked", st === "complete" ? "true" : st === "partial" ? "mixed" : "false");
+  card.querySelectorAll("[data-season]").forEach(function(b){ b.setAttribute("aria-checked", seen[b.dataset.season] ? "true" : "false"); });
+  var sc = card.querySelector("[data-seasoncount]");
+  if (sc) { sc.textContent = (d >= n ? "✓ " : "") + d + "/" + n + " seasons"; sc.classList.toggle("done", d >= n); sc.classList.toggle("prog", d < n); }
+}
+function refreshDecade(id){
+  var x = items[id];
+  var src = DATA.main.indexOf(x) >= 0 ? DATA.main : DATA.anime;
+  var dec = src === DATA.main ? x.decade : "Anime";
+  var hdr = document.querySelector('.decade[data-decade="' + dec + '"] .dc');
+  if (!hdr) return;
+  var group = src === DATA.main ? src.filter(function(y){ return y.decade === dec; }) : src;
+  hdr.textContent = group.filter(function(y){ return statusOf(y) === "complete"; }).length + " / " + group.length + " titles complete";
+}
+function afterChange(id){
+  saveSeen();
+  var x = items[id], st = statusOf(x);
+  var hide = (state.status === "seen" && st !== "complete") || (state.status === "unseen" && st === "complete") || (state.status === "progress" && st !== "partial");
+  if (state.status !== "all" && hide) render();
+  else { refreshCard(id); refreshDecade(id); updateProgress(); }
+}
+
+document.getElementById("list").addEventListener("click", function(e){
+  var m = e.target.closest("[data-master]");
+  if (m) {
+    var x = items[m.dataset.master], keys = unitKeys(x);
+    var allDone = statusOf(x) === "complete";
+    keys.forEach(function(k){ if (allDone) delete seen[k]; else seen[k] = 1; });
+    afterChange(x.id);
+    return;
+  }
+  var s = e.target.closest("[data-season]");
+  if (s) {
+    var k = s.dataset.season;
+    if (seen[k]) delete seen[k]; else seen[k] = 1;
+    afterChange(k.split(":")[0]);
+  }
+});
+
+// ---- toast / undo ----
+var toastTimer = null, undoSnapshot = null;
+function toast(msg, undoable){
+  var t = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  document.getElementById("toastUndo").style.display = undoable ? "" : "none";
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 5000);
+}
+document.getElementById("toastUndo").addEventListener("click", function(){
+  if (undoSnapshot) { seen = undoSnapshot; undoSnapshot = null; saveSeen(); render(); }
+  document.getElementById("toast").classList.remove("show");
+});
+
+// ---- export / import / clear ----
+document.getElementById("exportBtn").addEventListener("click", function(){
+  var payload = { app: "animated-superheroes", version: 1, exportedAt: new Date().toISOString(), seen: Object.keys(seen).sort() };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "animated-superheroes-seen-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast("Exported " + payload.seen.length + " checkmarks", false);
+});
+var fileEl = document.getElementById("importFile");
+document.getElementById("importBtn").addEventListener("click", function(){ fileEl.value = ""; fileEl.click(); });
+fileEl.addEventListener("change", function(){
+  var f = fileEl.files && fileEl.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try {
+      var keys = normalizeImport(JSON.parse(String(r.result)));
+      undoSnapshot = Object.assign({}, seen);
+      keys.forEach(function(k){ seen[k] = 1; });
+      saveSeen(); render();
+      toast("Imported " + keys.length + " checkmarks", true);
+    } catch(e) { toast("That file isn't a valid backup", false); }
+  };
+  r.readAsText(f);
+});
+var dlg = document.getElementById("confirmDlg");
+document.getElementById("clearBtn").addEventListener("click", function(){
+  if (typeof dlg.showModal === "function") dlg.showModal();
+  else if (confirm("Clear all seen titles and seasons?")) doClear();
+});
+function doClear(){
+  undoSnapshot = Object.assign({}, seen);
+  seen = {}; saveSeen(); render();
+  toast("Cleared all seen", true);
+}
+document.getElementById("dlgCancel").addEventListener("click", function(){ dlg.close(); });
+document.getElementById("dlgOk").addEventListener("click", function(){ dlg.close(); doClear(); });
+
+// ---- footer ----
+var cd = DATA.checkedDate ? new Date(DATA.checkedDate + "T12:00:00") : null;
+var cdText = cd ? cd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+document.getElementById("footNote").textContent = "US streaming availability checked " + cdText + " via JustWatch. Catalogs rotate often.";
+document.getElementById("brandNote").textContent = DATA.streamingBrandNote || "";
+
+render();
+})();
+</script>
+</body>
+</html>
