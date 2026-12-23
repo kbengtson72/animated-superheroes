@@ -39,21 +39,33 @@ button{cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:0 12px}
 
 /* Header */
-header.top{background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+:root{--sticky-h:64px}
+header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(5px + env(safe-area-inset-top)) 0 5px}
+.toprow{display:flex;align-items:center;gap:8px;min-height:44px}
+.brand{flex:1 1 auto;min-width:0}
+.topbtns{flex:0 0 auto;display:flex;gap:6px;margin-left:auto}
+.themebtn.compact,.topbtn{min-height:44px;min-width:44px;padding:0 10px;border-radius:22px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.topbtn{font-size:20px;line-height:1;width:44px;padding:0}
+.intro{padding:12px 0 2px}
+.intro .sub{margin-top:0}
+html{scroll-padding-top:calc(var(--sticky-h) + env(safe-area-inset-top))}
+.decade,.card,.upcard{scroll-margin-top:calc(var(--sticky-h) + 8px + env(safe-area-inset-top))}
 .titlerow{display:flex;align-items:center;gap:10px}
 .logo{flex:0 0 auto;width:40px;height:40px}
 h1{font-family:var(--display);font-weight:600;font-size:24px;margin:0;letter-spacing:.2px;line-height:1.1}
+header.top h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{color:var(--gold);font-size:13px;margin-top:2px;letter-spacing:.4px}
 .themebtn{margin-left:auto;min-height:44px;min-width:76px;padding:0 14px;border-radius:22px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.progress{margin-top:10px}
-.prow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.progress{margin-top:1px}
+.prow{display:flex;align-items:baseline;gap:6px;font-size:13px;white-space:nowrap;overflow:hidden}
+.prow .sep{color:var(--muted)}
 .prow b{color:var(--gold);font-variant-numeric:tabular-nums}
 .prow .muted{color:var(--muted);font-size:13px}
-.bar{height:8px;border-radius:4px;background:var(--elev2);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
-.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c8923f,var(--gold));border-radius:4px;transition:width .25s ease}
+.bar{height:4px;border-radius:3px;background:var(--elev2);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c8923f,var(--gold));border-radius:3px;transition:width .25s ease}
 
-/* Sticky controls */
-.controls{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0 8px}
+/* Controls scroll with the page */
+.controls{background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0 8px}
 .tabs{display:flex;gap:6px}
 .tab{flex:1 1 0;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--elev);color:var(--muted);font-weight:600;font-size:15px;padding:0 6px;white-space:nowrap}
 .tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
@@ -141,22 +153,28 @@ dialog p{margin:0 0 16px;color:var(--muted)}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top" id="topBar">
   <div class="wrap">
-    <div class="titlerow">
+    <div class="toprow">
       <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 54 14v16c0 14-9.4 23.6-22 28C19.4 53.6 10 44 10 30V14z" fill="var(--gold)"/><path d="M21 32l8 8 15-17" fill="none" stroke="var(--gold-ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div>
+      <div class="brand">
         <h1>Animated Superheroes</h1>
-        <div class="sub">1980–2026 Watch Checklist</div>
+        <div class="progress">
+          <div class="prow"><span><b id="titlesDone">0</b> / <span id="titlesTotal">230</span></span><span class="sep">·</span><span><b id="unitsDone">0</b> / <span id="unitsTotal">0</span> watched</span></div>
+        </div>
       </div>
-      <button class="themebtn" id="themeBtn" type="button" aria-label="Switch theme">Light</button>
+      <div class="topbtns">
+        <button class="themebtn compact" id="themeBtn" type="button" aria-label="Switch theme">Light</button>
+        <button class="topbtn" id="toFilters" type="button" aria-label="Back to top and filters" title="Back to top and filters">↑</button>
+      </div>
     </div>
-    <div class="progress">
-      <div class="prow"><span><b id="titlesDone">0</b> / <span id="titlesTotal">230</span> titles complete</span><span class="muted"><b id="unitsDone">0</b> / <span id="unitsTotal">0</span> watched</span></div>
-      <div class="bar" role="progressbar" id="bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
-    </div>
+    <div class="bar" role="progressbar" id="bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="margin-top:4px"><i id="barFill"></i></div>
   </div>
 </header>
+
+<div class="intro">
+  <div class="wrap"><div class="sub">1980–2026 Watch Checklist</div></div>
+</div>
 
 <div class="controls">
   <div class="wrap">
@@ -3483,6 +3501,17 @@ document.querySelectorAll(".chip[data-group]").forEach(function(b){
 var searchEl = document.getElementById("search");
 searchEl.addEventListener("input", function(){ state.q = searchEl.value; render(); });
 document.getElementById("clearSearch").addEventListener("click", function(){ searchEl.value = ""; state.q = ""; render(); searchEl.focus(); });
+document.getElementById("toFilters").addEventListener("click", function(){
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+function syncStickyHeight(){
+  var hb = document.getElementById("topBar");
+  if (hb) document.documentElement.style.setProperty("--sticky-h", Math.ceil(hb.getBoundingClientRect().height) + "px");
+}
+window.addEventListener("resize", syncStickyHeight);
+window.addEventListener("orientationchange", syncStickyHeight);
+syncStickyHeight();
+
 document.getElementById("resetFilters").addEventListener("click", function(){
   state.q = ""; searchEl.value = ""; state.status = "all"; state.decade = "all"; state.access = "all"; state.uni = "all"; state.type = "all"; render();
 });
